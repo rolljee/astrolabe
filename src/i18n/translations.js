@@ -65,9 +65,27 @@ export const translations = {
 		'resource.metal': 'Métal',
 		'resource.crystal': 'Cristal',
 		'resource.deut': 'Deutérium',
+		'resource.metal.short': 'M',
+		'resource.crystal.short': 'C',
+		'resource.deut.short': 'D',
 
-		'copy.trade': 'Échange',
-		'copy.against': 'Contre',
+		'copy.trade': 'Échange :',
+		'copy.against': 'Contre :',
+		'copy.delivery': 'Livraison :',
+		'copy.planet': 'planète',
+		'copy.moon': 'lune',
+
+		'step.destination': 'Livraison',
+		'step.destination.help':
+			"Facultatif : la planète ou la lune où l'autre joueur doit livrer. Elle s'ajoute au récapitulatif copié, avec un lien vers la vue galaxie de l'univers choisi, et reste retenue pour la prochaine fois.",
+		'destination.coords': 'Coordonnées',
+		'destination.type': 'Type de destination',
+		'destination.planet': 'Planète',
+		'destination.moon': 'Lune',
+		'destination.hint': 'Format galaxie:système:position, par exemple 2:5:15.',
+		'destination.invalid':
+			'Coordonnées invalides : format galaxie:système:position, par exemple 2:5:15. Elles ne seront pas copiées.',
+		'destination.open': 'Ouvrir {coords} dans la vue galaxie',
 
 		'mb.title': 'Destruction de lune',
 		'mb.intro':
@@ -605,9 +623,27 @@ export const translations = {
 		'resource.metal': 'Metal',
 		'resource.crystal': 'Crystal',
 		'resource.deut': 'Deuterium',
+		'resource.metal.short': 'M',
+		'resource.crystal.short': 'C',
+		'resource.deut.short': 'D',
 
-		'copy.trade': 'Trade',
-		'copy.against': 'Against',
+		'copy.trade': 'Trade:',
+		'copy.against': 'Against:',
+		'copy.delivery': 'Deliver to:',
+		'copy.planet': 'planet',
+		'copy.moon': 'moon',
+
+		'step.destination': 'Delivery',
+		'step.destination.help':
+			'Optional: the planet or moon the other player should deliver to. It is added to the copied summary, linked to the galaxy view of the picked universe, and remembered for next time.',
+		'destination.coords': 'Coordinates',
+		'destination.type': 'Destination type',
+		'destination.planet': 'Planet',
+		'destination.moon': 'Moon',
+		'destination.hint': 'Format galaxy:system:position, for example 2:5:15.',
+		'destination.invalid':
+			'Invalid coordinates: use galaxy:system:position, for example 2:5:15. They will not be copied.',
+		'destination.open': 'Open {coords} in the galaxy view',
 
 		'mb.title': 'Moonbreak',
 		'mb.intro':

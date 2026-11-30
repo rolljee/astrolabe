@@ -1025,6 +1025,40 @@ input::placeholder {
 	color: var(--ink-3);
 }
 
+.result-to {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 15px;
+	color: var(--ink-2);
+
+	svg {
+		color: var(--ink-3);
+	}
+
+	strong {
+		color: var(--ink);
+	}
+}
+
+.tr-destination {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	.field-label svg {
+		color: var(--ink-3);
+	}
+
+	.field:has(input[aria-invalid='true']) {
+		border-color: var(--loss);
+	}
+
+	.help.is-invalid {
+		color: var(--loss);
+	}
+}
+
 // The verdict line: the one figure the tool exists to produce.
 .result-lines {
 	display: flex;

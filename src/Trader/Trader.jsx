@@ -10,9 +10,24 @@ import AmountInput from './components/AmountInput';
 import RateSelector from './components/RateSelector';
 import SplitControl from './components/SplitControl';
 import ResultPanel from './components/ResultPanel';
+import DestinationInput from './components/DestinationInput';
 import { Group, ToolGrid } from '../components/Layout';
 
 const DEFAULT_RATE = '2:1.5:1';
+const DESTINATION_STORAGE_KEY = 'og_ui_trader_destination';
+
+// Trades usually land on the same planet or moon: remember the last one.
+function loadDestination() {
+	try {
+		const stored = JSON.parse(localStorage.getItem(DESTINATION_STORAGE_KEY));
+		if (stored && typeof stored.coords === 'string') {
+			return { coords: stored.coords, moon: stored.moon === true };
+		}
+	} catch {
+		// Unreadable storage: start blank.
+	}
+	return { coords: '', moon: false };
+}
 
 function otherResources(selected) {
 	return RESOURCE_ORDER.filter((r) => r !== selected);
@@ -45,6 +60,16 @@ function Trader() {
 	const [amount, setAmount] = useState('');
 	const [rate, setRate] = useState(DEFAULT_RATE);
 	const [percents, setPercents] = useState({ metal: 50, crystal: 50, deut: 0 });
+	const [destination, setDestination] = useState(loadDestination);
+
+	function handleDestinationChange(next) {
+		setDestination(next);
+		try {
+			localStorage.setItem(DESTINATION_STORAGE_KEY, JSON.stringify(next));
+		} catch {
+			// Remembering is a convenience; the destination still applies.
+		}
+	}
 
 	const others = otherResources(selected);
 
@@ -93,9 +118,22 @@ function Trader() {
 					<Group title={t('step.split')} help={t('step.split.help')}>
 						<SplitControl others={others} percents={percents} onChange={handleSplitChange} />
 					</Group>
+
+					<Group title={t('step.destination')} help={t('step.destination.help')}>
+						<DestinationInput value={destination} onChange={handleDestinationChange} />
+					</Group>
 				</>
 			}
-			report={<ResultPanel selected={selected} amount={amount} rate={rate} outputs={outputs} />}
+			report={
+				<ResultPanel
+					selected={selected}
+					amount={amount}
+					rate={rate}
+					percents={percents}
+					outputs={outputs}
+					destination={destination}
+				/>
+			}
 		/>
 	);
 }

@@ -5,10 +5,10 @@ import Trader from './Trader';
 
 vi.mock('copy-to-clipboard', () => ({ default: vi.fn() }));
 
-// The amount field is the page's only text input; the custom-rate fields are
-// number inputs.
+// The amount field is the page's first text input (the delivery coordinates
+// come after it); the custom-rate fields are number inputs.
 function amountField() {
-	return screen.getByRole('textbox');
+	return screen.getAllByRole('textbox')[0];
 }
 
 describe('<Trader />', () => {
@@ -159,5 +159,17 @@ describe('<Trader />', () => {
 
 		expect(screen.getByRole('slider', { name: 'Metal' })).toHaveValue('100');
 		expect(screen.getByRole('slider', { name: 'Crystal' })).toHaveValue('0');
+	});
+
+	it('remembers the delivery point between visits', async () => {
+		const user = userEvent.setup();
+		const { unmount } = renderWithI18n(<Trader />);
+		await user.type(screen.getByRole('textbox', { name: /Coordinates/ }), '2:5:15');
+		await user.click(screen.getByRole('button', { name: 'Moon' }));
+		unmount();
+
+		renderWithI18n(<Trader />);
+		expect(screen.getByRole('textbox', { name: /Coordinates/ })).toHaveValue('2:5:15');
+		expect(screen.getByRole('button', { name: 'Moon' })).toHaveAttribute('aria-pressed', 'true');
 	});
 });

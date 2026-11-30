@@ -1,28 +1,33 @@
 import React from 'react';
 import { useI18n } from '../../i18n/I18nContext';
 import { RESOURCE_ORDER, RESOURCE_META, prettify } from '../resources';
+import { buildSummary, formatSplit, splitLetters, resolveDestination } from '../summary';
+import { useUniverse } from '../../universe/UniverseContext';
 import ResourceIcon from '../../components/ResourceIcon';
 import CopyButton from '../../components/CopyButton';
+import { MapPin } from 'lucide-react';
 
-function ResultPanel({ selected, amount, rate, outputs }) {
+function ResultPanel({ selected, amount, rate, percents, outputs, destination }) {
 	const { t } = useI18n();
 	// Keep display in canonical metal:crystal:deut order.
 	const lines = RESOURCE_ORDER.filter((r) => r in outputs);
 	const hasResult = lines.length > 0 && Number(amount) > 0;
 
-	function buildCopyText() {
-		const selectedLabel = t(RESOURCE_META[selected].labelKey);
-		const against = lines
-			.map((r) => `${prettify(outputs[r])} ${t(RESOURCE_META[r].labelKey)}`)
-			.join('\n');
-		return `${t('copy.trade')} (${rate}):\n${prettify(amount)} ${selectedLabel}\n\n${t('copy.against')}:\n${against}`;
-	}
+	const { selection } = useUniverse();
+	const where = resolveDestination(destination, selection);
 
 	return (
 		<section className="result" aria-live="polite">
 			<div className="result-head">
 				<h2 className="result-title">{t('result.title')}</h2>
-				{hasResult && <CopyButton text={buildCopyText()} />}
+				{hasResult && (
+					<CopyButton
+						text={buildSummary(
+							{ selected, amount, rate, percents, outputs, destination, selection },
+							t,
+						)}
+					/>
+				)}
 			</div>
 
 			{!hasResult ? (
@@ -52,7 +57,32 @@ function ResultPanel({ selected, amount, rate, outputs }) {
 							{prettify(amount)} {t(RESOURCE_META[selected].labelKey)}
 						</strong>
 						<span className="result-rate"> · {rate.replace(/:/g, ' : ')}</span>
+						<span className="result-rate">
+							{' '}
+							· {formatSplit(selected, percents)} {splitLetters(selected, t)}
+						</span>
 					</p>
+					{where && (
+						<p className="result-to">
+							<MapPin size={16} aria-hidden="true" />
+							{t('copy.delivery')}{' '}
+							<strong className="nowrap">
+								{where.url ? (
+									<a
+										href={where.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										title={t('destination.open', { coords: where.label })}
+									>
+										[{where.label}]
+									</a>
+								) : (
+									`[${where.label}]`
+								)}{' '}
+								({t(where.moon ? 'copy.moon' : 'copy.planet')})
+							</strong>
+						</p>
+					)}
 				</>
 			)}
 		</section>

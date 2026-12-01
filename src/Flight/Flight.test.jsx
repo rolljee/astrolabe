@@ -97,6 +97,24 @@ describe('<Flight />', () => {
 		expect(screen.getByText('95 %')).toBeInTheDocument();
 	});
 
+	it('speeds the ship up with the life form bonuses', async () => {
+		const user = userEvent.setup();
+		renderView(<Flight />, { lang: 'en' });
+		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		// Light Fighter, no drive: speed 12 500.
+		await user.click(screen.getByRole('button', { name: 'Light Fighter' }));
+		expect(await screen.findByText(/speed 12\.500 /)).toBeInTheDocument();
+		expect(screen.queryByLabelText('Class bonus (%)')).not.toBeInTheDocument();
+
+		await user.type(screen.getByLabelText('Ship speed (%)'), '10');
+		expect(screen.getByText(/speed 13\.750 /)).toBeInTheDocument();
+
+		await user.click(screen.getByRole('button', { name: 'General' }));
+		await user.type(screen.getByLabelText('Class bonus (%)'), '20');
+		// 12 500 × (1 + 1 × 1.2 + 0.1)
+		expect(screen.getByText(/speed 28\.750 /)).toBeInTheDocument();
+	});
+
 	it('hands a clicked duration to the clock calculator', async () => {
 		const user = userEvent.setup();
 		renderView(<Flight />, { lang: 'en' });

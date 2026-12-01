@@ -10,6 +10,8 @@ import {
 	missionChoices,
 	missionSpeed,
 	parseDrive,
+	parseLifeformBonus,
+	shipSpeedBonus,
 	parseDuration,
 	parseWhen,
 	shipImage,
@@ -139,6 +141,23 @@ describe('universe and class', () => {
 		expect(classSpeedBonus('explorer', {}, 1)).toBe(0);
 	});
 
+	it('grows the class bonus with the life form upgrade, then adds the ship bonus', () => {
+		expect(shipSpeedBonus('general', {}, 1)).toBe(1);
+		expect(shipSpeedBonus('general', {}, 1, { classUpgrade: 0.2 })).toBeCloseTo(1.2, 10);
+		expect(shipSpeedBonus('general', {}, 1, { classUpgrade: 0.2, shipSpeed: 0.1 })).toBeCloseTo(1.3, 10);
+		// No class bonus on this ship: the upgrade has nothing to grow.
+		expect(shipSpeedBonus('collector', {}, 1, { classUpgrade: 0.2, shipSpeed: 0.1 })).toBeCloseTo(0.1, 10);
+	});
+
+	it('reads a life form bonus in percent, comma or dot', () => {
+		expect(parseLifeformBonus('')).toBe(0);
+		expect(parseLifeformBonus('12,5')).toBe(0.125);
+		expect(parseLifeformBonus('12.5 %')).toBe(0.125);
+		expect(parseLifeformBonus('abc')).toBeNull();
+		expect(parseLifeformBonus('-3')).toBeNull();
+		expect(parseLifeformBonus('1001')).toBeNull();
+	});
+
 	it('reads a drive level, empty counting as 0', () => {
 		expect(parseDrive('')).toBe(0);
 		expect(parseDrive('12')).toBe(12);
@@ -175,6 +194,16 @@ describe('computeFlight', () => {
 		expect(general.fleetSpeed).toBe(45000);
 	});
 
+	it('takes the life form bonuses', () => {
+		// Light Fighter, base 12 500, Combustion 16: 12 500 × (1 + 1.6 + bonus)
+		expect(computeFlight(form({ lifeform: { shipSpeed: '10' } })).fleetSpeed).toBe(33750);
+		const general = (lifeform) => computeFlight(form({ classKey: 'general', lifeform })).fleetSpeed;
+		expect(general({ classUpgrade: '20' })).toBe(47500);
+		expect(general({ shipSpeed: '10', classUpgrade: '20' })).toBe(48750);
+		// The upgrade only grows a class bonus the ship has.
+		expect(computeFlight(form({ lifeform: { classUpgrade: '20' } })).fleetSpeed).toBe(32500);
+	});
+
 	it('says what is missing', () => {
 		expect(computeFlight(form({ data: null })).error).toBe('universe');
 		expect(computeFlight(form({ target: '' })).error).toBe('empty');
@@ -185,6 +214,11 @@ describe('computeFlight', () => {
 			ok: false,
 			error: 'drive',
 			drive: 'impulse',
+		});
+		expect(computeFlight(form({ lifeform: { shipSpeed: '1,2,3' } }))).toEqual({
+			ok: false,
+			error: 'lifeform',
+			bonus: 'shipSpeed',
 		});
 	});
 

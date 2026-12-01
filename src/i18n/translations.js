@@ -416,6 +416,12 @@ export const translations = {
 		'fl.drive.impulse': 'Impulsion',
 		'fl.drive.hyperspace': 'Hyperespace',
 
+		'fl.step.lifeform': 'Formes de vie',
+		'fl.step.lifeform.help':
+			'Les bonus en % de la page « Bonus des formes de vie » du joueur qui envoie la flotte : la vitesse du vaisseau choisi (onglet Vaisseaux) et, pour le Collecteur ou le Général, le bonus de classe. Invisibles chez un autre joueur : laissés vides, ils comptent pour 0.',
+		'fl.lifeform.shipSpeed': 'Vitesse du vaisseau (%)',
+		'fl.lifeform.classUpgrade': 'Bonus de classe (%)',
+
 		'fl.result.title': 'Durées de vol',
 		'fl.result.meta': 'Distance {distance} · vitesse {speed} · univers ×{universe}',
 		'fl.result.speed': 'Vitesse',
@@ -430,6 +436,7 @@ export const translations = {
 		'fl.error.target': 'Arrivée illisible : écris des coordonnées comme 2:110:16.',
 		'fl.error.ship': 'Choisis le vaisseau le plus lent de la flotte.',
 		'fl.error.drive': 'Niveau de {drive} illisible.',
+		'fl.error.lifeform': 'Bonus illisible : {bonus}. Écris un pourcentage comme 12,5.',
 
 		'fl.clock.title': 'Calcul d’heure',
 		'fl.clock.base': 'Heure',
@@ -969,6 +976,12 @@ export const translations = {
 		'fl.drive.impulse': 'Impulse',
 		'fl.drive.hyperspace': 'Hyperspace',
 
+		'fl.step.lifeform': 'Life forms',
+		'fl.step.lifeform.help':
+			'The % bonuses of the "Life form bonuses" page of the player sending the fleet: the speed of the picked ship (Ships tab) and, for a Collector or a General, the class bonus. Hidden on another player: left empty, they count as 0.',
+		'fl.lifeform.shipSpeed': 'Ship speed (%)',
+		'fl.lifeform.classUpgrade': 'Class bonus (%)',
+
 		'fl.result.title': 'Flight times',
 		'fl.result.meta': 'Distance {distance} · speed {speed} · universe ×{universe}',
 		'fl.result.speed': 'Speed',
@@ -983,6 +996,7 @@ export const translations = {
 		'fl.error.target': 'Unreadable arrival: write coordinates like 2:110:16.',
 		'fl.error.ship': 'Pick the slowest ship of the fleet.',
 		'fl.error.drive': 'Unreadable {drive} level.',
+		'fl.error.lifeform': 'Unreadable bonus: {bonus}. Write a percentage like 12.5.',
 
 		'fl.clock.title': 'Clock calculator',
 		'fl.clock.base': 'Time',

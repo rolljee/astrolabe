@@ -9,10 +9,12 @@ import { computeFlight, DEFAULT_CLASS, DEFAULT_MISSION, DEFAULT_SHIP, formatInpu
 import RouteInput from './components/RouteInput';
 import FleetPicker from './components/FleetPicker';
 import DrivesInput from './components/DrivesInput';
+import LifeformInput from './components/LifeformInput';
 import FlightTimes from './components/FlightTimes';
 import ClockCalculator from './components/ClockCalculator';
 
 const NO_DRIVES = { combustion: '', impulse: '', hyperspace: '' };
+const NO_LIFEFORM = { shipSpeed: '', classUpgrade: '' };
 
 function Flight() {
 	const { t } = useI18n();
@@ -25,6 +27,7 @@ function Flight() {
 	const [classKey, setClassKey] = useState(DEFAULT_CLASS);
 	const [mission, setMission] = useState(DEFAULT_MISSION);
 	const [drives, setDrives] = useState(NO_DRIVES);
+	const [lifeform, setLifeform] = useState(NO_LIFEFORM);
 
 	// The clock starts on the current time, frozen until "Now" is pressed again.
 	const [clock, setClock] = useState(() => ({ base: formatInput(new Date()), sign: '+', duration: '' }));
@@ -35,8 +38,8 @@ function Flight() {
 	);
 
 	const result = useMemo(
-		() => computeFlight({ data, origin, target, shipId, classKey, mission, drives }),
-		[data, origin, target, shipId, classKey, mission, drives],
+		() => computeFlight({ data, origin, target, shipId, classKey, mission, drives, lifeform }),
+		[data, origin, target, shipId, classKey, mission, drives, lifeform],
 	);
 
 	return (
@@ -65,6 +68,9 @@ function Flight() {
 							mission={mission}
 							onMissionChange={setMission}
 						/>
+					</Group>
+					<Group title={t('fl.step.lifeform')} help={t('fl.step.lifeform.help')}>
+						<LifeformInput value={lifeform} onChange={setLifeform} withClass={classKey !== 'explorer'} />
 					</Group>
 				</>
 			}

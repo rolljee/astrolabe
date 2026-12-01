@@ -20,11 +20,14 @@ export const DEFAULT_SHIP = 8;
 // The expedition slot is reachable by a fleet, unlike for the other tools.
 export const MAX_FLIGHT_POSITION = 16;
 export const MAX_DRIVE_LEVEL = 40;
+// Life form bonuses are percentages; well above anything the game hands out.
+export const MAX_LIFEFORM_BONUS = 1000;
 
 export const CLASSES = ['collector', 'general', 'explorer'];
 // The Discoverer has no flight speed bonus: the neutral choice.
 export const DEFAULT_CLASS = 'explorer';
 export const DRIVES = ['combustion', 'impulse', 'hyperspace'];
+export const LIFEFORM_BONUSES = ['shipSpeed', 'classUpgrade'];
 
 // The Collector speeds up the cargo ships; the General the combat ships, the
 // Pathfinder and the Recycler (proxyforgame's list, as in Elmiral).
@@ -57,8 +60,8 @@ export function shipImage(id) {
 	return ogameId ? `${import.meta.env.BASE_URL}ogame/ships/${ogameId}.webp` : null;
 }
 
-// Class speed bonus of a ship, as a share of its base speed. The life form
-// class upgrade is left out: it cannot be seen on another player.
+// Class speed bonus of a ship, as a share of its base speed, before the life
+// form class upgrade (see shipSpeedBonus).
 export function classSpeedBonus(classKey, data, id) {
 	if (classKey === 'collector' && COLLECTOR_FAST.has(id)) {
 		return setting(data, 'minerBonusFasterTradingShips');
@@ -70,6 +73,28 @@ export function classSpeedBonus(classKey, data, id) {
 		return setting(data, 'warriorBonusFasterRecyclers');
 	}
 	return 0;
+}
+
+// A life form bonus as typed on the in-game "Life form bonuses" page, in
+// percent: empty is 0, a comma works as the decimal point. Returns a share
+// (12.5 % → 0.125), or null when unreadable.
+export function parseLifeformBonus(raw) {
+	const text = String(raw ?? '')
+		.trim()
+		.replace(/\s*%$/, '')
+		.replace(',', '.');
+	if (text === '') return 0;
+	if (!/^\d+(\.\d+)?$/.test(text)) return null;
+	const n = Number(text);
+	return n <= MAX_LIFEFORM_BONUS ? n / 100 : null;
+}
+
+// Everything that adds to the drive bonus of a ship, as a share of its base
+// speed. The life form class upgrade (Kaelesh research, "Collector/General
+// class bonus +x %") grows the class bonus itself; the life form speed bonus of
+// the ship comes on top. Both are hidden on another player: 0 unless known.
+export function shipSpeedBonus(classKey, data, id, { shipSpeed = 0, classUpgrade = 0 } = {}) {
+	return classSpeedBonus(classKey, data, id) * (1 + classUpgrade) + shipSpeed;
 }
 
 // The speed steps of the fleet page: by 10 %, by 5 % for a General when the
@@ -124,7 +149,7 @@ export function parseDrive(raw) {
 
 // `data` is a serverData payload; the rest is the form as typed. Returns
 // `{ ok: false, error }` so the view can explain what is missing.
-export function computeFlight({ data, origin, target, shipId, classKey, mission, drives = {} }) {
+export function computeFlight({ data, origin, target, shipId, classKey, mission, drives = {}, lifeform = {} }) {
 	if (!data) return { ok: false, error: 'universe' };
 
 	const universe = universeShape(data);
@@ -147,7 +172,14 @@ export function computeFlight({ data, origin, target, shipId, classKey, mission,
 		levels[drive] = level;
 	}
 
-	const fleet = [{ ship, count: 1, speedBonus: classSpeedBonus(classKey, data, shipId) }];
+	const bonuses = {};
+	for (const key of LIFEFORM_BONUSES) {
+		const share = parseLifeformBonus(lifeform[key]);
+		if (share === null) return { ok: false, error: 'lifeform', bonus: key };
+		bonuses[key] = share;
+	}
+
+	const fleet = [{ ship, count: 1, speedBonus: shipSpeedBonus(classKey, data, shipId, bonuses) }];
 	const distance = Fleets.getDistance(from, to, universe);
 	const fleetSpeed = Fleets.getFleetSpeed(fleet, levels);
 	const speed = missionSpeed(data, mission);

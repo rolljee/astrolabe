@@ -15,7 +15,10 @@ function FlightTimes({ result, picked, onPick }) {
 					<h2 className="result-title">{t('fl.result.title')}</h2>
 				</div>
 				<p className="result-empty">
-					{t(`fl.error.${result.error}`, { drive: result.drive ? t(`fl.drive.${result.drive}`) : '' })}
+					{t(`fl.error.${result.error}`, {
+						drive: result.drive ? t(`fl.drive.${result.drive}`) : '',
+						bonus: result.bonus ? t(`fl.lifeform.${result.bonus}`) : '',
+					})}
 				</p>
 			</div>
 		);

@@ -1,14 +1,21 @@
 import React from 'react';
 import { MapPin, Globe, Moon } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
-import { parseCoordinates } from '../../components/galaxy';
+import { coordinatesProblem } from '../../components/galaxy';
 
 // Coordinates pasted from the game lose their brackets ([2:5:15]).
 const clean = (raw) => raw.replace(/[^\d:]/g, '');
 
 function DestinationInput({ value, onChange }) {
 	const { t } = useI18n();
-	const invalid = value.coords !== '' && !parseCoordinates(value.coords);
+	const problem = coordinatesProblem(value.coords);
+	const invalid = Boolean(problem);
+	// A position out of range says so; anything else gets the format reminder.
+	const message = !problem
+		? t('destination.hint')
+		: problem.key === 'format'
+			? t('destination.invalid')
+			: `${t(`coords.problem.${problem.key}`, { max: problem.max })} ${t('destination.notCopied')}`;
 
 	return (
 		<div className="tr-destination">
@@ -46,7 +53,7 @@ function DestinationInput({ value, onChange }) {
 				))}
 			</div>
 			<p className={`help ${invalid ? 'is-invalid' : ''}`} id="tr-destination-help">
-				{t(invalid ? 'destination.invalid' : 'destination.hint')}
+				{message}
 			</p>
 		</div>
 	);

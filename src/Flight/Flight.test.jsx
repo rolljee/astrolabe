@@ -41,6 +41,19 @@ async function fillRoute(user) {
 }
 
 describe('<Flight />', () => {
+	it('names the field and the part of the coordinates that is wrong', async () => {
+		const user = userEvent.setup();
+		renderView(<Flight />, { lang: 'en' });
+		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		await screen.findByText(/to 6:499:16/);
+		await user.clear(screen.getByLabelText(/^To/));
+		await user.type(screen.getByLabelText(/^To/), '2:600:1');
+		expect(
+			screen.getByText('To: System out of the universe: there are only 499 per galaxy.'),
+		).toBeInTheDocument();
+		expect(screen.getByLabelText(/^To/)).toHaveAttribute('aria-invalid', 'true');
+	});
+
 	it('starts on 1:1:1 to 1:1:1, so the table shows at once', async () => {
 		renderView(<Flight />, { lang: 'en' });
 		expect(screen.getByLabelText(/^From/)).toHaveValue('1:1:1');

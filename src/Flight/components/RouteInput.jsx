@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Crosshair } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import { MAX_FLIGHT_POSITION } from '../formulas';
+import { coordinatesProblem } from '../../components/galaxy';
 
 // Coordinates are three numbers and two colons: the brackets the game writes
 // around them ([2:106:15]) go away on paste.
@@ -11,6 +12,15 @@ function RouteInput({ origin, target, onOriginChange, onTargetChange, data }) {
 	const { t } = useI18n();
 	const galaxies = data ? Number(data.galaxies) : undefined;
 	const systems = data ? Number(data.systems) : undefined;
+	const bounds = { galaxies, systems, maxPosition: MAX_FLIGHT_POSITION };
+	const originProblem = coordinatesProblem(origin, bounds);
+	const targetProblem = coordinatesProblem(target, bounds);
+	// The first field in trouble gets the help line, named.
+	const [field, problem] = originProblem
+		? ['fl.origin', originProblem]
+		: targetProblem
+			? ['fl.target', targetProblem]
+			: [null, null];
 
 	return (
 		<div className="fl-route">
@@ -26,6 +36,7 @@ function RouteInput({ origin, target, onOriginChange, onTargetChange, data }) {
 					placeholder="2:106:15"
 					value={origin}
 					onChange={(e) => onOriginChange(clean(e.target.value))}
+					aria-invalid={Boolean(originProblem)}
 					aria-describedby="fl-route-range"
 				/>
 			</label>
@@ -41,11 +52,17 @@ function RouteInput({ origin, target, onOriginChange, onTargetChange, data }) {
 					placeholder="2:110:16"
 					value={target}
 					onChange={(e) => onTargetChange(clean(e.target.value))}
+					aria-invalid={Boolean(targetProblem)}
 					aria-describedby="fl-route-range"
 				/>
 			</label>
-			<p className="help" id="fl-route-range">
-				{galaxies && systems
+			<p className={`help ${problem ? 'is-invalid' : ''}`} id="fl-route-range">
+				{problem
+					? t('coords.problem.of', {
+							field: t(field),
+							problem: t(`coords.problem.${problem.key}`, { max: problem.max }),
+						})
+					: galaxies && systems
 					? t('fl.route.range', { galaxies, systems, positions: MAX_FLIGHT_POSITION })
 					: t('fl.route.help')}
 			</p>

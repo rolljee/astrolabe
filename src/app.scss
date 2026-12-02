@@ -1050,13 +1050,15 @@ input::placeholder {
 		color: var(--ink-3);
 	}
 
-	.field:has(input[aria-invalid='true']) {
-		border-color: var(--loss);
-	}
+}
 
-	.help.is-invalid {
-		color: var(--loss);
-	}
+// Any field whose content cannot be used, and the line that says why.
+.field:has(input[aria-invalid='true']) {
+	border-color: var(--loss);
+}
+
+.help.is-invalid {
+	color: var(--loss);
 }
 
 // The verdict line: the one figure the tool exists to produce.

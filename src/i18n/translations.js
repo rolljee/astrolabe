@@ -10,7 +10,7 @@ export const translations = {
 		'nav.trader': 'Commerce',
 		'nav.moonbreak': 'Destruction de lune',
 		'nav.expeditions': 'Expéditions',
-		'nav.moonlock': 'Verrou de lune',
+		'nav.moonlock': 'Lunage',
 		'nav.flight': 'Temps de vol',
 		'nav.combat': 'Simulateur de combat',
 		'nav.players': 'Joueurs',
@@ -383,7 +383,7 @@ export const translations = {
 		'ml.coords.range':
 			'Format galaxie:système:position — de 1:1:1 à {galaxies}:{systems}:{positions}.',
 
-		'ml.result.title': 'Verrou de lune',
+		'ml.result.title': 'Lunage',
 		'ml.result.debris': 'Débris des vaisseaux : {percent} %',
 		'ml.result.threshold': 'Pour atteindre {debris} de débris, soit {chance} % de chances de lune.',
 		'ml.result.copy': 'Copier le lien',
@@ -590,7 +590,7 @@ export const translations = {
 		'nav.trader': 'Trade',
 		'nav.moonbreak': 'Moonbreak',
 		'nav.expeditions': 'Expeditions',
-		'nav.moonlock': 'Moon lock',
+		'nav.moonlock': 'Moon shot',
 		'nav.flight': 'Flight times',
 		'nav.combat': 'Combat simulator',
 		'nav.players': 'Players',
@@ -957,7 +957,7 @@ export const translations = {
 		'ml.coords.range':
 			'Format galaxy:system:position — from 1:1:1 to {galaxies}:{systems}:{positions}.',
 
-		'ml.result.title': 'Moon lock',
+		'ml.result.title': 'Moon shot',
 		'ml.result.debris': 'Ship debris: {percent}%',
 		'ml.result.threshold': 'To reach {debris} debris, i.e. a {chance}% moon chance.',
 		'ml.result.copy': 'Copy the link',

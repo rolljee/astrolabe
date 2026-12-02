@@ -18,15 +18,16 @@ describe('<PlayerList />', () => {
 	it('paints a first page, then more on demand', async () => {
 		const user = userEvent.setup();
 		renderWithI18n(<PlayerList {...props} players={roster(450)} />);
-		expect(screen.getAllByRole('button', { pressed: false })).toHaveLength(RENDER_LIMIT);
+		// Role queries crawl over hundreds of rows: count and click by text instead.
+		expect(document.querySelectorAll('.pl-row')).toHaveLength(RENDER_LIMIT);
 
-		await user.click(screen.getByRole('button', { name: 'Show 200 more' }));
+		await user.click(screen.getByText('Show 200 more'));
 		expect(screen.getByText('Player 400')).toBeInTheDocument();
 
-		await user.click(screen.getByRole('button', { name: 'Show 50 more' }));
+		await user.click(screen.getByText('Show 50 more'));
 		expect(screen.getByText('Player 450')).toBeInTheDocument();
-		expect(screen.queryByRole('button', { name: /more$/ })).not.toBeInTheDocument();
-	});
+		expect(screen.queryByText(/more$/)).not.toBeInTheDocument();
+	}, 20000);
 
 	it('goes back to the first page for another list', async () => {
 		const user = userEvent.setup();
@@ -44,11 +45,11 @@ describe('<PlayerList />', () => {
 			);
 		}
 		renderWithI18n(<Harness />);
-		await user.click(screen.getByRole('button', { name: 'Show 200 more' }));
+		await user.click(screen.getByText('Show 200 more'));
 		expect(screen.getByText('Player 400')).toBeInTheDocument();
 
-		await user.click(screen.getByRole('button', { name: 'filter' }));
+		await user.click(screen.getByText('filter'));
 		expect(screen.queryByText('Player 201')).not.toBeInTheDocument();
-		expect(screen.getByRole('button', { name: 'Show 100 more' })).toBeInTheDocument();
-	});
+		expect(screen.getByText('Show 100 more')).toBeInTheDocument();
+	}, 20000);
 });

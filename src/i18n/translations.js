@@ -10,7 +10,7 @@ export const translations = {
 		'nav.trader': 'Commerce',
 		'nav.moonbreak': 'Destruction de lune',
 		'nav.expeditions': 'Expéditions',
-		'nav.moonlock': 'Verrou de lune',
+		'nav.moonlock': 'Lunage',
 		'nav.flight': 'Temps de vol',
 		'nav.combat': 'Simulateur de combat',
 		'nav.players': 'Joueurs',
@@ -86,6 +86,20 @@ export const translations = {
 		'destination.invalid':
 			'Coordonnées invalides : format galaxie:système:position, par exemple 2:5:15. Elles ne seront pas copiées.',
 		'destination.open': 'Ouvrir {coords} dans la vue galaxie',
+
+		'home.add': 'Mes planètes : choisir mon joueur',
+		'home.label': 'Planètes de {name}…',
+		'home.places': 'Mes planètes',
+		'home.player': 'Mon joueur',
+		'home.placeholder': 'Tape le début de ton pseudo',
+		'home.none': 'Aucun joueur de ce nom dans cet univers.',
+		'home.change': 'Changer',
+		'home.cancel': 'Annuler',
+		'home.forget': 'Oublier mon joueur',
+		'home.loading': 'Chargement de tes planètes…',
+		'home.error': 'Annuaire injoignable : tape les coordonnées à la main.',
+		'home.missing': '{name} n’apparaît plus dans cet univers.',
+		'home.hasMoon': 'lune',
 
 		'mb.title': 'Destruction de lune',
 		'mb.intro':
@@ -369,7 +383,7 @@ export const translations = {
 		'ml.coords.range':
 			'Format galaxie:système:position — de 1:1:1 à {galaxies}:{systems}:{positions}.',
 
-		'ml.result.title': 'Verrou de lune',
+		'ml.result.title': 'Lunage',
 		'ml.result.debris': 'Débris des vaisseaux : {percent} %',
 		'ml.result.threshold': 'Pour atteindre {debris} de débris, soit {chance} % de chances de lune.',
 		'ml.result.copy': 'Copier le lien',
@@ -582,7 +596,7 @@ export const translations = {
 		'nav.trader': 'Trade',
 		'nav.moonbreak': 'Moonbreak',
 		'nav.expeditions': 'Expeditions',
-		'nav.moonlock': 'Moon lock',
+		'nav.moonlock': 'Moon shot',
 		'nav.flight': 'Flight times',
 		'nav.combat': 'Combat simulator',
 		'nav.players': 'Players',
@@ -657,6 +671,20 @@ export const translations = {
 		'destination.invalid':
 			'Invalid coordinates: use galaxy:system:position, for example 2:5:15. They will not be copied.',
 		'destination.open': 'Open {coords} in the galaxy view',
+
+		'home.add': 'My planets: pick my player',
+		'home.label': '{name}’s planets…',
+		'home.places': 'My planets',
+		'home.player': 'My player',
+		'home.placeholder': 'Type the start of your name',
+		'home.none': 'No player by that name in this universe.',
+		'home.change': 'Change',
+		'home.cancel': 'Cancel',
+		'home.forget': 'Forget my player',
+		'home.loading': 'Loading your planets…',
+		'home.error': 'Roster unreachable: type the coordinates by hand.',
+		'home.missing': '{name} no longer shows up in this universe.',
+		'home.hasMoon': 'moon',
 
 		'mb.title': 'Moonbreak',
 		'mb.intro':
@@ -935,7 +963,7 @@ export const translations = {
 		'ml.coords.range':
 			'Format galaxy:system:position — from 1:1:1 to {galaxies}:{systems}:{positions}.',
 
-		'ml.result.title': 'Moon lock',
+		'ml.result.title': 'Moon shot',
 		'ml.result.debris': 'Ship debris: {percent}%',
 		'ml.result.threshold': 'To reach {debris} debris, i.e. a {chance}% moon chance.',
 		'ml.result.copy': 'Copy the link',

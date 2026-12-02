@@ -1,12 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Moon } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import StatusBadges from '../../components/StatusBadges';
 import { describeRosterCoords } from '../model';
 
 // A universe holds thousands of players and the roster is filtered in place, so
-// the list caps what it paints: the count line always tells the truth about how
-// many matched, and a filter is one keystroke away.
+// the list paints them by pages: the count line always tells the truth about
+// how many matched, a filter is one keystroke away, and a button shows more.
 export const RENDER_LIMIT = 200;
 
 function Coords({ player, filters, selection }) {
@@ -41,12 +41,20 @@ function Coords({ player, filters, selection }) {
 
 function PlayerList({ players, total, filters, selection, selectedId, onSelect }) {
 	const { t } = useI18n();
+	const [limit, setLimit] = useState(RENDER_LIMIT);
+	// Another filter is another list: back to the first page.
+	const [seen, setSeen] = useState(players);
+	if (seen !== players) {
+		setSeen(players);
+		setLimit(RENDER_LIMIT);
+	}
 
 	if (players.length === 0) {
 		return <p className="help">{t('pl.list.empty')}</p>;
 	}
 
-	const shown = players.slice(0, RENDER_LIMIT);
+	const shown = players.slice(0, limit);
+	const more = Math.min(players.length - shown.length, RENDER_LIMIT);
 
 	return (
 		<div className="pl-list">
@@ -81,6 +89,11 @@ function PlayerList({ players, total, filters, selection, selectedId, onSelect }
 					</li>
 				))}
 			</ul>
+			{more > 0 && (
+				<button type="button" className="btn-text pl-list-more" onClick={() => setLimit((n) => n + RENDER_LIMIT)}>
+					{t('pl.list.more', { count: more })}
+				</button>
+			)}
 		</div>
 	);
 }

@@ -87,6 +87,12 @@ export const translations = {
 		'destination.invalid':
 			'Coordonnées invalides : format galaxie:système:position, par exemple 2:5:15. Elles ne seront pas copiées.',
 		'destination.open': 'Ouvrir {coords} dans la vue galaxie',
+		'destination.notCopied': 'Elles ne seront pas copiées.',
+		'coords.problem.format': 'Format galaxie:système:position, par exemple 2:106:15.',
+		'coords.problem.galaxy': 'Galaxie hors de l’univers : il n’y en a que {max}.',
+		'coords.problem.system': 'Système hors de l’univers : il n’y en a que {max} par galaxie.',
+		'coords.problem.position': 'Position hors limites : {max} au plus.',
+		'coords.problem.of': '{field} : {problem}',
 
 		'home.add': 'Mes planètes : choisir mon joueur',
 		'home.label': 'Planètes de {name}…',
@@ -238,6 +244,7 @@ export const translations = {
 		'pl.list.capped':
 			'{shown} premiers affichés, sur {matching} joueur(s) retenus ({total} dans l’univers) — affine le filtre pour voir les autres.',
 		'pl.list.empty': 'Aucun joueur ne correspond.',
+		'pl.list.more': 'Afficher {count} de plus',
 
 		'pl.loading': "Chargement de l'annuaire de l'univers…",
 		'pl.loading.detail': 'Chargement du joueur…',
@@ -672,6 +679,12 @@ export const translations = {
 		'destination.invalid':
 			'Invalid coordinates: use galaxy:system:position, for example 2:5:15. They will not be copied.',
 		'destination.open': 'Open {coords} in the galaxy view',
+		'destination.notCopied': 'They will not be copied.',
+		'coords.problem.format': 'Format galaxy:system:position, for example 2:106:15.',
+		'coords.problem.galaxy': 'Galaxy out of the universe: it only has {max}.',
+		'coords.problem.system': 'System out of the universe: there are only {max} per galaxy.',
+		'coords.problem.position': 'Position out of range: {max} at most.',
+		'coords.problem.of': '{field}: {problem}',
 
 		'home.add': 'My planets: pick my player',
 		'home.label': '{name}’s planets…',
@@ -822,6 +835,7 @@ export const translations = {
 		'pl.list.capped':
 			'First {shown} shown, out of {matching} matching player(s) ({total} in the universe) — narrow the filter to see the rest.',
 		'pl.list.empty': 'No player matches.',
+		'pl.list.more': 'Show {count} more',
 
 		'pl.loading': "Loading the universe's roster…",
 		'pl.loading.detail': 'Loading the player…',

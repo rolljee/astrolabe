@@ -32,6 +32,16 @@ beforeEach(() => {
 });
 
 describe('<MoonLock />', () => {
+	it('says which part of the coordinates is out of the universe', async () => {
+		const user = userEvent.setup();
+		renderView(<MoonLock />, { lang: 'en' });
+		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		await screen.findByText(/to 7:499:15/);
+		await user.type(screen.getByLabelText(/^Position/), '9:212:8');
+		expect(screen.getByText('Galaxy out of the universe: it only has 7.')).toBeInTheDocument();
+		expect(screen.getByLabelText(/^Position/)).toHaveAttribute('aria-invalid', 'true');
+	});
+
 	it('asks for coordinates before computing anything', async () => {
 		renderView(<MoonLock />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());

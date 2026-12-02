@@ -1041,6 +1041,58 @@ input::placeholder {
 	}
 }
 
+// The player's own planets, one click away under a coordinates field.
+.my-places {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.my-places-head,
+.my-places-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+}
+
+.my-places-label,
+.my-places-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	color: var(--ink-3);
+
+	svg {
+		flex: none;
+	}
+}
+
+.my-places-icon {
+	flex: none;
+	align-self: center;
+	color: var(--ink-3);
+}
+
+// A compact pick list: a player can hold twenty planets, too many for chips.
+.my-places-select {
+	min-height: 32px;
+	padding: 4px 8px;
+	border: 1px solid var(--rule-strong);
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--ink-2);
+	font-family: var(--font-figure);
+	font-size: 13px;
+	cursor: pointer;
+
+	&:hover {
+		border-color: var(--ink-3);
+		color: var(--ink);
+	}
+}
+
 .tr-destination {
 	display: flex;
 	flex-direction: column;

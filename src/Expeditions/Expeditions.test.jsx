@@ -142,6 +142,6 @@ describe('<Expeditions />', () => {
 		renderView(<Expeditions />, { lang: 'en' });
 
 		const alert = await screen.findByRole('alert');
-		expect(alert).toHaveTextContent('upstream responded 503');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
 	});
 });

@@ -12,6 +12,7 @@ import DrivesInput from './components/DrivesInput';
 import LifeformInput from './components/LifeformInput';
 import FlightTimes from './components/FlightTimes';
 import ClockCalculator from './components/ClockCalculator';
+import ApiError from '../components/ApiError';
 
 const NO_DRIVES = { combustion: '', impulse: '', hyperspace: '' };
 const NO_LIFEFORM = { shipSpeed: '', classUpgrade: '' };
@@ -32,7 +33,7 @@ function Flight() {
 	// The clock starts on the current time, frozen until "Now" is pressed again.
 	const [clock, setClock] = useState(() => ({ base: formatInput(new Date()), sign: '+', duration: '' }));
 
-	const { data, error, loading } = useApiData(
+	const { data, error, loading, retry } = useApiData(
 		selection.universe ? (signal) => fetchServerData(selection, { signal }) : null,
 		[selection.universe, selection.lang],
 	);
@@ -78,16 +79,16 @@ function Flight() {
 				<>
 					{loading && <p className="help">{t('srv.loading')}</p>}
 					{error && (
-						<p className="api-error" role="alert">
-							{t('srv.error.data')} <span className="api-error-detail">{error.message}</span>
-						</p>
+						<ApiError title={t('srv.error.data')} error={error} onRetry={retry} />
 					)}
 					<ClockCalculator value={clock} onChange={setClock} />
-					<FlightTimes
-						result={result}
-						picked={clock.duration}
-						onPick={(duration) => setClock((value) => ({ ...value, duration }))}
-					/>
+					{!error && !loading && (
+						<FlightTimes
+							result={result}
+							picked={clock.duration}
+							onPick={(duration) => setClock((value) => ({ ...value, duration }))}
+						/>
+					)}
 				</>
 			}
 		/>

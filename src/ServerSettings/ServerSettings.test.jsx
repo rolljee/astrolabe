@@ -154,7 +154,7 @@ describe('<ServerSettings />', () => {
 
 		const alert = await screen.findByRole('alert');
 		expect(alert).toHaveTextContent('Could not load the universe list');
-		expect(alert).toHaveTextContent('cannot reach the API');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
 	});
 
 	it('reports a failure to load the settings', async () => {
@@ -163,7 +163,7 @@ describe('<ServerSettings />', () => {
 
 		const alert = await screen.findByRole('alert');
 		expect(alert).toHaveTextContent('Could not load this universe');
-		expect(alert).toHaveTextContent('upstream responded 503');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
 	});
 
 	it('renders in French too', async () => {

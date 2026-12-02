@@ -56,9 +56,9 @@ function ResultPanel({ selected, amount, rate, percents, outputs, destination })
 						<strong className="nowrap">
 							{prettify(amount)} {t(RESOURCE_META[selected].labelKey)}
 						</strong>
-						<span className="result-rate"> · {rate.replace(/:/g, ' : ')}</span>
+						{/* Spaces outside the unbreakable pieces, so a phone wraps between them. */}{' '}
+						<span className="result-rate">· {rate.replace(/:/g, ' : ')}</span>{' '}
 						<span className="result-rate">
-							{' '}
 							· {formatSplit(selected, percents)} {splitLetters(selected, t)}
 						</span>
 					</p>

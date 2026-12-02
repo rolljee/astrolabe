@@ -10,13 +10,14 @@ import { Group, ToolGrid } from '../components/Layout';
 import { computeMoonLock } from './formulas';
 import CoordinatesInput from './components/CoordinatesInput';
 import MoonLockResult from './components/MoonLockResult';
+import ApiError from '../components/ApiError';
 
 function MoonLock() {
 	const { t } = useI18n();
 	const { selection } = useUniverse();
 	const [coordinates, setCoordinates] = useUniverseState('moonshot.coords', '', isString);
 
-	const { data, error, loading } = useApiData(
+	const { data, error, loading, retry } = useApiData(
 		selection.universe ? (signal) => fetchServerData(selection, { signal }) : null,
 		[selection.universe, selection.lang],
 	);
@@ -44,11 +45,10 @@ function MoonLock() {
 				<>
 					{loading && <p className="help">{t('srv.loading')}</p>}
 					{error && (
-						<p className="api-error" role="alert">
-							{t('srv.error.data')} <span className="api-error-detail">{error.message}</span>
-						</p>
+						<ApiError title={t('srv.error.data')} error={error} onRetry={retry} />
 					)}
-					<MoonLockResult result={result} />
+					{/* Without the universe's data the result could only say to pick one. */}
+					{!error && !loading && <MoonLockResult result={result} />}
 				</>
 			}
 		/>

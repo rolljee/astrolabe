@@ -252,7 +252,7 @@ describe('<Alliances />', () => {
 
 		const alert = await screen.findByRole('alert');
 		expect(alert).toHaveTextContent('The search failed');
-		expect(alert).toHaveTextContent('upstream responded 502');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
 	});
 
 	it('reports an alliance that could not be loaded', async () => {

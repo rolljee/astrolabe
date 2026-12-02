@@ -1,16 +1,52 @@
-import React, { useId, useState } from 'react';
-import { CircleHelp } from 'lucide-react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, CircleHelp } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { useUniverse } from '../universe/UniverseContext';
 
 // The two halves of a tool: the settings on one side, the report they produce
 // on the other. `layout="stack"` puts the report under the settings, for the
 // views whose main content needs the full width (the galaxy map).
+//
+// On a narrow screen the report comes after every setting, so a button floats
+// at the bottom while it is out of view, and jumps to it (CSS hides it when
+// the report sits beside the settings).
 export function ToolGrid({ settings, report, layout = 'split' }) {
+	const { t } = useI18n();
+	const reportRef = useRef(null);
+	const [away, setAway] = useState(null);
+
+	useEffect(() => {
+		const node = reportRef.current;
+		if (!node || layout === 'stack' || typeof IntersectionObserver === 'undefined') return undefined;
+		const observer = new IntersectionObserver(([entry]) => {
+			if (entry.isIntersecting) setAway(null);
+			else setAway(entry.boundingClientRect.top < 0 ? 'above' : 'below');
+		});
+		observer.observe(node);
+		return () => observer.disconnect();
+	}, [layout]);
+
+	function jump() {
+		const node = reportRef.current;
+		const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+		node.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+		node.focus({ preventScroll: true });
+	}
+
+	const Arrow = away === 'above' ? ArrowUp : ArrowDown;
+
 	return (
 		<div className={`tool-grid tool-grid-${layout}`}>
 			<div className="tool-settings">{settings}</div>
-			<div className="tool-report">{report}</div>
+			<div className="tool-report" ref={reportRef} tabIndex={-1}>
+				{report}
+			</div>
+			{away && (
+				<button type="button" className="report-jump" onClick={jump}>
+					<Arrow size={16} aria-hidden="true" />
+					{t('report.jump')}
+				</button>
+			)}
 		</div>
 	);
 }

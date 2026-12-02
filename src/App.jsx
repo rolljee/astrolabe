@@ -20,13 +20,13 @@ function ComingSoon() {
 }
 
 // Grouped as the index shows them: what you compute, then what you look up in
-// a universe's live data.
+// a universe's live data. Within a group, the most used tools come first.
 const GROUPS = [
 	{
 		labelKey: 'nav.group.calc',
 		tools: [
 			{ id: 'trader', labelKey: 'nav.trader', introKey: 'calc.intro', Component: Trader },
-			{ id: 'moonbreak', labelKey: 'nav.moonbreak', introKey: 'mb.intro', Component: Moonbreak },
+			{ id: 'flight', labelKey: 'nav.flight', introKey: 'fl.intro', live: true, Component: Flight },
 			{
 				id: 'expeditions',
 				labelKey: 'nav.expeditions',
@@ -34,8 +34,9 @@ const GROUPS = [
 				live: true,
 				Component: Expeditions,
 			},
+			// The id stays `moonlock` so bookmarked addresses keep working.
 			{ id: 'moonlock', labelKey: 'nav.moonlock', introKey: 'ml.intro', live: true, Component: MoonLock },
-			{ id: 'flight', labelKey: 'nav.flight', introKey: 'fl.intro', live: true, Component: Flight },
+			{ id: 'moonbreak', labelKey: 'nav.moonbreak', introKey: 'mb.intro', Component: Moonbreak },
 			// The simulator waits for a way to read spy reports: its work in
 			// progress lives on the `feat/combat-sim-board` branch.
 			{ id: 'combat', labelKey: 'nav.combat', introKey: 'cs.intro', soon: true, Component: ComingSoon },
@@ -44,9 +45,9 @@ const GROUPS = [
 	{
 		labelKey: 'nav.group.data',
 		tools: [
+			{ id: 'galaxymap', labelKey: 'nav.galaxymap', introKey: 'gm.intro', live: true, Component: GalaxyMap },
 			{ id: 'players', labelKey: 'nav.players', introKey: 'pl.intro', live: true, Component: Players },
 			{ id: 'alliances', labelKey: 'nav.alliances', introKey: 'al.intro', live: true, Component: Alliances },
-			{ id: 'galaxymap', labelKey: 'nav.galaxymap', introKey: 'gm.intro', live: true, Component: GalaxyMap },
 			{ id: 'server', labelKey: 'nav.server', introKey: 'srv.intro', live: true, Component: ServerSettings },
 		],
 	},

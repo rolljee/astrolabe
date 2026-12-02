@@ -8,6 +8,7 @@ import { Group, NeedsUniverse, ToolGrid } from '../components/Layout';
 import AllianceSearch from './components/AllianceSearch';
 import AllianceList from './components/AllianceList';
 import AllianceDetail from './components/AllianceDetail';
+import ApiError from '../components/ApiError';
 
 function Alliances() {
 	const { t } = useI18n();
@@ -55,10 +56,7 @@ function Alliances() {
 
 						{results.loading && <p className="help">{t('al.loading')}</p>}
 						{results.error && (
-							<p className="api-error" role="alert">
-								{t('al.error.search')}{' '}
-								<span className="api-error-detail">{results.error.message}</span>
-							</p>
+							<ApiError title={t('al.error.search')} error={results.error} onRetry={results.retry} />
 						)}
 						{results.data && (
 							<AllianceList
@@ -75,10 +73,7 @@ function Alliances() {
 				<>
 					{detail.loading && <p className="help">{t('al.loading.detail')}</p>}
 					{detail.error && (
-						<p className="api-error" role="alert">
-							{t('al.error.detail')}{' '}
-							<span className="api-error-detail">{detail.error.message}</span>
-						</p>
+						<ApiError title={t('al.error.detail')} error={detail.error} onRetry={detail.retry} />
 					)}
 					{detail.data ? (
 						<AllianceDetail

@@ -62,7 +62,7 @@ describe('<Expeditions />', () => {
 		expect(await screen.findByText('75.000.000')).toBeInTheDocument();
 	});
 
-	it('recomputes when another universe is picked', async () => {
+	it('recomputes when another universe is picked, with that account’s own techs', async () => {
 		const user = userEvent.setup();
 		renderView(<Expeditions />, { lang: 'fr' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
@@ -71,7 +71,15 @@ describe('<Expeditions />', () => {
 		fetchServerData.mockResolvedValue({ ...TUCANA, name: 'Quantum', number: 101, speed: 1 });
 		await user.selectOptions(screen.getByLabelText('Communauté'), 'en');
 
+		// Another universe is another account: its level starts blank.
+		await waitFor(() => expect(screen.getByLabelText(/Hyperespace/)).toHaveValue(''));
+		await user.type(screen.getByLabelText(/Hyperespace/), '10');
 		expect(await screen.findByText('15.000.000')).toBeInTheDocument();
+
+		// Back on the first universe, its level is still there.
+		fetchServerData.mockResolvedValue(TUCANA);
+		await user.selectOptions(screen.getByLabelText('Communauté'), 'fr');
+		await waitFor(() => expect(screen.getByLabelText(/Hyperespace/)).toHaveValue('10'));
 	});
 
 	it('drops the economy speed and the class bonus for another class', async () => {
@@ -142,6 +150,6 @@ describe('<Expeditions />', () => {
 		renderView(<Expeditions />, { lang: 'en' });
 
 		const alert = await screen.findByRole('alert');
-		expect(alert).toHaveTextContent('upstream responded 503');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
 	});
 });

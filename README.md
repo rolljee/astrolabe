@@ -2,9 +2,9 @@
 
 Site (fan-made) de calculs et de données d'univers pour OGame, en ligne sur
 <https://ogame.rolljee.fr>. Anciennement « OGame Tools » ; le dépôt s'appelait
-`ogame-ui`. Calculs : commerce, destruction de lune, expéditions, verrou de
-lune ; données d'univers : joueurs, alliances, carte de la galaxie, réglages
-serveur. Interface bilingue (FR / EN),
+`ogame-ui`. Calculs : commerce, temps de vol, expéditions, lunage, destruction
+de lune ; données d'univers : carte de la galaxie, joueurs, alliances,
+réglages serveur. Interface bilingue (FR / EN),
 pensée pour être utilisable sans connaissance technique.
 
 Les calculs métier proviennent de la lib [`ogamejs`](https://www.npmjs.com/package/ogamejs).

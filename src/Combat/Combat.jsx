@@ -23,6 +23,7 @@ import TechInputs from './components/TechInputs';
 import UnitGrid from './components/UnitGrid';
 import PlanetResources from './components/PlanetResources';
 import CombatResult from './components/CombatResult';
+import ApiError from '../components/ApiError';
 
 const EMPTY_SIDE = { techs: {}, ships: {}, defenses: {} };
 
@@ -47,7 +48,7 @@ function Combat() {
 		}
 	}, [simulation.status, simulation.stats]);
 
-	const { data, error, loading } = useApiData(
+	const { data, error, loading, retry } = useApiData(
 		selection.universe ? (signal) => fetchServerData(selection, { signal }) : null,
 		[selection.universe, selection.lang],
 	);
@@ -181,9 +182,7 @@ function Combat() {
 				<div ref={reportRef}>
 					{loading && <p className="help">{t('srv.loading')}</p>}
 					{error && (
-						<p className="api-error" role="alert">
-							{t('srv.error.data')} <span className="api-error-detail">{error.message}</span>
-						</p>
+						<ApiError title={t('srv.error.data')} error={error} onRetry={retry} />
 					)}
 					<CombatResult
 						error={built.ok ? null : built.error}

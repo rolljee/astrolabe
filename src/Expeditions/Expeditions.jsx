@@ -1,29 +1,36 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 
 import { useI18n } from '../i18n/I18nContext';
 import { fetchServerData } from '../api/ogame';
 import { useApiData } from '../api/useApiData';
-import { useUniverse } from '../universe/UniverseContext';
+import { useUniverse, useUniverseState } from '../universe/UniverseContext';
+import { isBoolean, isOneOf, isString, isStringMap } from '../universe/usePersistentState';
 import { Group, ToolGrid } from '../components/Layout';
-import { computeExpedition } from './formulas';
+import { CLASSES, computeExpedition } from './formulas';
+
+const isClass = isOneOf(CLASSES);
+const isBonuses = isStringMap();
 import FleetInput from './components/FleetInput';
 import ExpeditionResult from './components/ExpeditionResult';
 import ClassPicker from './components/ClassPicker';
 import LifeformBonuses from './components/LifeformBonuses';
+import ApiError from '../components/ApiError';
 
 function Expeditions() {
 	const { t } = useI18n();
 	const { selection } = useUniverse();
-	const [hyperspaceLevel, setHyperspaceLevel] = useState('');
-	const [pathfinder, setPathfinder] = useState(true);
-	const [characterClass, setCharacterClass] = useState('explorer');
-	const [bonuses, setBonuses] = useState({});
+	// Remembered per universe: the techs and the class belong to one account.
+	// The class is shared with the flight times.
+	const [hyperspaceLevel, setHyperspaceLevel] = useUniverseState('exp.hyperspace', '', isString);
+	const [pathfinder, setPathfinder] = useUniverseState('exp.pathfinder', true, isBoolean);
+	const [characterClass, setCharacterClass] = useUniverseState('class', 'explorer', isClass);
+	const [bonuses, setBonuses] = useUniverseState('exp.bonuses', {}, isBonuses);
 
 	function handleBonus(field, value) {
 		setBonuses((prev) => ({ ...prev, [field]: value }));
 	}
 
-	const { data, error, loading } = useApiData(
+	const { data, error, loading, retry } = useApiData(
 		selection.universe ? (signal) => fetchServerData(selection, { signal }) : null,
 		[selection.universe, selection.lang],
 	);
@@ -57,14 +64,14 @@ function Expeditions() {
 				<>
 					{loading && <p className="help">{t('srv.loading')}</p>}
 					{error && (
-						<p className="api-error" role="alert">
-							{t('srv.error.data')} <span className="api-error-detail">{error.message}</span>
-						</p>
+						<ApiError title={t('srv.error.data')} error={error} onRetry={retry} />
 					)}
-					<ExpeditionResult
-						result={result}
-						universeName={data ? data.name || t('srv.unnamed', { number: data.number }) : ''}
-					/>
+					{!error && !loading && (
+						<ExpeditionResult
+							result={result}
+							universeName={data ? data.name || t('srv.unnamed', { number: data.number }) : ''}
+						/>
+					)}
 				</>
 			}
 		/>

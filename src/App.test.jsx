@@ -40,6 +40,26 @@ describe('<App />', () => {
 		expect(screen.getByRole('button', { name: 'Deutérium' })).toBeInTheDocument();
 	});
 
+	it('lists the tools by how often they are used', () => {
+		renderWithI18n(<App />, { lang: 'fr' });
+		const names = screen
+			.getAllByRole('link')
+			.filter((link) => link.getAttribute('href')?.startsWith('#/'))
+			.map((link) => link.textContent);
+		expect(names).toEqual([
+			'Commerce',
+			'Temps de vol',
+			'Expéditions',
+			'Lunage',
+			'Destruction de lune',
+			'Simulateur de combatBientôt',
+			'Carte de la galaxie',
+			'Joueurs',
+			'Alliances',
+			'Réglages serveur',
+		]);
+	});
+
 	it('opens on the trade calculator', () => {
 		renderWithI18n(<App />);
 		expect(screen.getByRole('link', { name: 'Trade' })).toHaveAttribute('aria-current', 'page');

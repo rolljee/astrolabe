@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Coffee } from 'lucide-react';
 import { useI18n } from './i18n/I18nContext';
 import { LANGUAGES } from './i18n/translations';
@@ -20,13 +20,13 @@ function ComingSoon() {
 }
 
 // Grouped as the index shows them: what you compute, then what you look up in
-// a universe's live data.
+// a universe's live data. Within a group, the most used tools come first.
 const GROUPS = [
 	{
 		labelKey: 'nav.group.calc',
 		tools: [
 			{ id: 'trader', labelKey: 'nav.trader', introKey: 'calc.intro', Component: Trader },
-			{ id: 'moonbreak', labelKey: 'nav.moonbreak', introKey: 'mb.intro', Component: Moonbreak },
+			{ id: 'flight', labelKey: 'nav.flight', introKey: 'fl.intro', live: true, Component: Flight },
 			{
 				id: 'expeditions',
 				labelKey: 'nav.expeditions',
@@ -34,8 +34,9 @@ const GROUPS = [
 				live: true,
 				Component: Expeditions,
 			},
+			// The id stays `moonlock` so bookmarked addresses keep working.
 			{ id: 'moonlock', labelKey: 'nav.moonlock', introKey: 'ml.intro', live: true, Component: MoonLock },
-			{ id: 'flight', labelKey: 'nav.flight', introKey: 'fl.intro', live: true, Component: Flight },
+			{ id: 'moonbreak', labelKey: 'nav.moonbreak', introKey: 'mb.intro', Component: Moonbreak },
 			// The simulator waits for a way to read spy reports: its work in
 			// progress lives on the `feat/combat-sim-board` branch.
 			{ id: 'combat', labelKey: 'nav.combat', introKey: 'cs.intro', soon: true, Component: ComingSoon },
@@ -44,9 +45,9 @@ const GROUPS = [
 	{
 		labelKey: 'nav.group.data',
 		tools: [
+			{ id: 'galaxymap', labelKey: 'nav.galaxymap', introKey: 'gm.intro', live: true, Component: GalaxyMap },
 			{ id: 'players', labelKey: 'nav.players', introKey: 'pl.intro', live: true, Component: Players },
 			{ id: 'alliances', labelKey: 'nav.alliances', introKey: 'al.intro', live: true, Component: Alliances },
-			{ id: 'galaxymap', labelKey: 'nav.galaxymap', introKey: 'gm.intro', live: true, Component: GalaxyMap },
 			{ id: 'server', labelKey: 'nav.server', introKey: 'srv.intro', live: true, Component: ServerSettings },
 		],
 	},
@@ -82,8 +83,19 @@ function LangToggle() {
 
 function ToolNav({ current, onSelect }) {
 	const { t } = useI18n();
+	const navRef = useRef(null);
+
+	// On a phone the tools are one strip scrolled sideways: bring the open one
+	// into view. The strip only scrolls there, so the desktop list is untouched.
+	useEffect(() => {
+		const nav = navRef.current;
+		const link = nav?.querySelector('[aria-current="page"]');
+		if (!link || nav.scrollWidth <= nav.clientWidth) return;
+		nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+	}, [current]);
+
 	return (
-		<nav className="tool-nav" aria-label={t('nav.label')}>
+		<nav className="tool-nav" aria-label={t('nav.label')} ref={navRef}>
 			{GROUPS.map(({ labelKey, tools }) => (
 				<div className="tool-nav-group" key={labelKey}>
 					<h2 className="tool-nav-title">{t(labelKey)}</h2>
@@ -136,7 +148,13 @@ function ToolHeader({ tool }) {
 							number: selection.universe,
 							lang: selection.lang.toUpperCase(),
 						})}
-						{dataAge !== null && ` · ${t('universe.age', { hours: dataAge })}`}
+						{dataAge !== null &&
+							` · ${
+								// Past two days, hours are hard to read: 146 h is six days.
+								dataAge >= 48
+									? t('universe.ageDays', { days: Math.round(dataAge / 24) })
+									: t('universe.age', { hours: dataAge })
+							}`}
 					</p>
 				)}
 			</div>

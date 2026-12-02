@@ -75,7 +75,13 @@ function MoonbreakCurve({ curve, attackerCount }) {
 								y1={y(target)}
 								y2={y(0)}
 							/>
-							<text className="mb-curve-target-label" x={x(rip) + 4} y={y(0) - 5} textAnchor="start">
+							{/* Right of its line, unless that runs off the chart: then left of it. */}
+							<text
+								className="mb-curve-target-label"
+								x={x(rip) > WIDTH - PAD.right - 28 ? x(rip) - 4 : x(rip) + 4}
+								y={y(0) - 5}
+								textAnchor={x(rip) > WIDTH - PAD.right - 28 ? 'end' : 'start'}
+							>
 								{target}%
 							</text>
 						</g>

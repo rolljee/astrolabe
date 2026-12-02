@@ -6,6 +6,7 @@ import { useApiData } from '../api/useApiData';
 import { useUniverse } from '../universe/UniverseContext';
 import { NeedsUniverse } from '../components/Layout';
 import { describeServer, formatSetting } from './settings';
+import ApiError from '../components/ApiError';
 
 function SettingValue({ row }) {
 	const { t } = useI18n();
@@ -23,7 +24,7 @@ function ServerSettings() {
 	const { t } = useI18n();
 	const { selection } = useUniverse();
 
-	const { data, error, loading } = useApiData(
+	const { data, error, loading, retry } = useApiData(
 		selection.universe ? (signal) => fetchServerData(selection, { signal }) : null,
 		[selection.universe, selection.lang],
 	);
@@ -36,9 +37,7 @@ function ServerSettings() {
 				{loading && <p className="help">{t('srv.loading')}</p>}
 
 				{error && (
-					<p className="api-error" role="alert">
-						{t('srv.error.data')} <span className="api-error-detail">{error.message}</span>
-					</p>
+					<ApiError title={t('srv.error.data')} error={error} onRetry={retry} />
 				)}
 
 				{data && (

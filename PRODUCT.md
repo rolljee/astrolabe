@@ -50,7 +50,8 @@ Current tools (all kept through any redesign):
 - **Destruction de lune / Moonbreak**: odds and losses of destroying a moon with
   Deathstars.
 - **Expéditions**: expected expedition outcome for a fleet.
-- **Verrou de lune / Moon lock**: moon availability for coordinates.
+- **Lunage / Moon shot** (formerly "Verrou de lune / Moon lock"): ships to
+  sacrifice to reach the 20% moon chance, with a galaxy link to the position.
 - **Joueurs / Players**, **Alliances**: search and detail views on live API data.
 - **Carte de la galaxie / Galaxy map**: heatmap of where a universe lives.
 - **Réglages serveur / Server settings**: universe settings from `serverData.xml`.

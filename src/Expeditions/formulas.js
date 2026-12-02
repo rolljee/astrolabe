@@ -24,7 +24,8 @@ const CARGO_SHIPS = [
 const DEFAULT_EXPLORER_BONUS = 0.5;
 const DEFAULT_COLLECTOR_CARGO_BONUS = 0.25;
 
-export const CLASSES = ['explorer', 'collector', 'general'];
+// In the order of the in-game class page, as on the flight times.
+export const CLASSES = ['collector', 'general', 'explorer'];
 
 // The lifeform bonuses, as the player reads them on the in-game lifeform bonus
 // page. The first three change the figures; the others only travel with the

@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Globe, Moon } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import { coordinatesProblem } from '../../components/galaxy';
+import MyPlaces from '../../universe/MyPlaces';
 
 // Coordinates pasted from the game lose their brackets ([2:5:15]).
 const clean = (raw) => raw.replace(/[^\d:]/g, '');
@@ -35,6 +36,7 @@ function DestinationInput({ value, onChange }) {
 					aria-describedby="tr-destination-help"
 				/>
 			</label>
+			<MyPlaces moons="mark" current={value} onPick={({ coords }) => onChange({ ...value, coords })} />
 			<div className="chips" role="group" aria-label={t('destination.type')}>
 				{[
 					{ moon: false, Icon: Globe, key: 'destination.planet' },

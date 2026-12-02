@@ -117,6 +117,9 @@ describe('<MoonLock />', () => {
 		renderView(<MoonLock />, { lang: 'en' });
 
 		const alert = await screen.findByRole('alert');
-		expect(alert).toHaveTextContent('upstream responded 503');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
+		// The universe is picked: the result must not ask for one.
+		expect(screen.queryByText(/Pick a universe/)).not.toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
 	});
 });

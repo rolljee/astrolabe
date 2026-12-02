@@ -261,7 +261,7 @@ describe('<Players />', () => {
 
 		const alert = await screen.findByRole('alert');
 		expect(alert).toHaveTextContent("Could not load this universe's roster");
-		expect(alert).toHaveTextContent('upstream responded 502');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
 	});
 
 	it('says so when nothing matches the filters', async () => {

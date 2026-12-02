@@ -606,8 +606,14 @@ select {
 	color: var(--ink);
 }
 
+// A hint, not a value: in the text face and in italics, so an empty "0" or
+// "2:5:15" is not read as something already typed.
 input::placeholder {
 	color: var(--ink-3);
+	font-family: var(--font);
+	font-style: italic;
+	font-weight: 400;
+	opacity: 0.8;
 }
 
 // A labelled input on one line: label left, value right.
@@ -1392,7 +1398,6 @@ input::placeholder {
 	fill: var(--ink-2);
 	font-family: var(--font-figure);
 	font-size: 9px;
-	text-anchor: middle;
 }
 
 .mb-curve-area {
@@ -2973,11 +2978,16 @@ input::placeholder {
 		}
 	}
 
-	// Two groups side by side, scrolled sideways as one strip.
+	// Two groups side by side, scrolled sideways as one strip. The edges fade,
+	// so a cut-off tab says there is more to scroll to.
 	.tool-nav {
+		position: relative;
+		mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 40px), transparent);
+		scrollbar-width: none;
 		flex-direction: row;
 		gap: 16px;
-		padding: 0 16px 12px;
+		// The right padding clears the fade once the strip is scrolled to its end.
+		padding: 0 40px 12px 16px;
 		border-bottom: 1px solid var(--rule);
 		overflow-x: auto;
 

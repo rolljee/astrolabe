@@ -25,6 +25,7 @@ export const translations = {
 
 		'universe.label': 'Univers',
 		'universe.age': 'relevé il y a {hours} h',
+		'universe.ageDays': 'relevé il y a {days} j',
 		'universe.none': "Choisis un univers dans le menu pour charger ses données.",
 		'help.show': "Afficher l'aide",
 		'help.hide': "Masquer l'aide",
@@ -170,12 +171,12 @@ export const translations = {
 
 		'exp.step.fleet': 'Ta flotte',
 		'exp.step.fleet.help':
-			"Ton niveau d'hyperespace augmente le fret de chaque vaisseau, et un pathfinder dans la flotte double la trouvaille.",
+			"Ton niveau d'hyperespace augmente le fret de chaque vaisseau, et un éclaireur dans la flotte double la trouvaille.",
 		'exp.hyperspace.label': 'Hyperespace',
 		'exp.hyperspace.range': 'Niveau de la technologie hyperespace, de 0 à {max}.',
-		'exp.pathfinder': 'Un pathfinder dans la flotte',
+		'exp.pathfinder': 'Un éclaireur dans la flotte',
 		'exp.pathfinder.help':
-			'Le pathfinder double la trouvaille maximale. Sans lui, tu ne ramènes que la moitié.',
+			'L’éclaireur double la trouvaille maximale. Sans lui, tu ne ramènes que la moitié.',
 
 		'exp.result.title': "Fret d'expédition",
 		'exp.result.find': 'de ressources au maximum par expédition',
@@ -326,7 +327,6 @@ export const translations = {
 			"La recherche porte sur le nom et sur le tag, en ignorant la casse et les accents. Un tag exact remonte en premier, puis les alliances les plus nombreuses.",
 		'al.search.label': 'Nom ou tag',
 		'al.search.placeholder': 'Nom ou tag de l’alliance',
-		'al.search.submit': 'Chercher',
 		'al.filter.label': 'Filtrer les membres par statut',
 
 		'al.list.count': '{shown} alliance(s) affichée(s) sur {total} trouvée(s).',
@@ -591,6 +591,7 @@ export const translations = {
 
 		'universe.label': 'Universe',
 		'universe.age': 'dump {hours} h old',
+		'universe.ageDays': 'dump {days} days old',
 		'universe.none': 'Pick a universe in the menu to load its data.',
 		'help.show': 'Show help',
 		'help.hide': 'Hide help',
@@ -886,7 +887,6 @@ export const translations = {
 			'The search covers both the name and the tag, ignoring case and accents. An exact tag comes first, then the largest alliances.',
 		'al.search.label': 'Name or tag',
 		'al.search.placeholder': 'Alliance name or tag',
-		'al.search.submit': 'Search',
 		'al.filter.label': 'Filter members by status',
 
 		'al.list.count': 'Showing {shown} of {total} matching alliance(s).',

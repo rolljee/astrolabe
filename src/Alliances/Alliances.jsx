@@ -33,6 +33,8 @@ function Alliances() {
 	useEffect(() => setAllianceId(null), [selection.universe, selection.lang]);
 
 	function handleSearch(next) {
+		// Enter then the typing pause hand over the same term: keep the pick.
+		if (next === search) return;
 		setSearch(next);
 		setAllianceId(null);
 	}

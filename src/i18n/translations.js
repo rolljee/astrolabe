@@ -331,6 +331,7 @@ export const translations = {
 
 		'al.list.count': '{shown} alliance(s) affichée(s) sur {total} trouvée(s).',
 		'al.list.empty': 'Aucune alliance ne correspond.',
+		'al.list.biggest': 'Les {shown} plus grosses alliances sur {total}. Tape un nom ou un tag pour chercher.',
 		'al.list.members': '{count} membre(s)',
 
 		'al.loading': 'Recherche en cours…',
@@ -891,6 +892,7 @@ export const translations = {
 
 		'al.list.count': 'Showing {shown} of {total} matching alliance(s).',
 		'al.list.empty': 'No alliance matches.',
+		'al.list.biggest': 'The {shown} biggest of {total} alliances. Type a name or a tag to search.',
 		'al.list.members': '{count} member(s)',
 
 		'al.loading': 'Searching…',

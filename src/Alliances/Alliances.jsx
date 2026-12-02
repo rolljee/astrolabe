@@ -16,7 +16,8 @@ function Alliances() {
 	const [allianceId, setAllianceId] = useState(null);
 	const [statuses, setStatuses] = useState([]);
 
-	const canSearch = Boolean(selection.universe && search);
+	// An empty search lists the biggest alliances of the universe.
+	const canSearch = Boolean(selection.universe);
 
 	const results = useApiData(
 		canSearch ? (signal) => searchAlliances({ ...selection, search }, { signal }) : null,
@@ -54,7 +55,9 @@ function Alliances() {
 					<NeedsUniverse>
 
 						{results.loading && <p className="help">{t('al.loading')}</p>}
-						{results.error && (
+						{/* A worker from before the empty search answers 400: then the view
+					    simply waits for a term, as it used to. */}
+						{results.error && search !== '' && (
 							<p className="api-error" role="alert">
 								{t('al.error.search')}{' '}
 								<span className="api-error-detail">{results.error.message}</span>
@@ -64,6 +67,7 @@ function Alliances() {
 							<AllianceList
 								alliances={results.data.alliances}
 								total={results.data.total}
+								biggest={search === ''}
 								selectedId={allianceId}
 								onSelect={setAllianceId}
 							/>
@@ -93,7 +97,7 @@ function Alliances() {
 									<h2 className="result-title">{t('al.detail.title')}</h2>
 								</div>
 								<p className="result-empty">
-									{canSearch ? t('al.detail.pick') : t('al.detail.searchFirst')}
+									{results.data ? t('al.detail.pick') : t('al.detail.searchFirst')}
 								</p>
 							</div>
 						)

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useI18n } from '../../i18n/I18nContext';
 
-function AllianceList({ alliances, total, selectedId, onSelect }) {
+function AllianceList({ alliances, total, biggest = false, selectedId, onSelect }) {
 	const { t } = useI18n();
 
 	if (alliances.length === 0) {
@@ -12,7 +12,9 @@ function AllianceList({ alliances, total, selectedId, onSelect }) {
 		<div className="pl-list">
 			<p className="help">
 				{/* `total` counts the matches upstream, the list itself is capped at 50. */}
-				{t('al.list.count', { shown: alliances.length, total })}
+				{biggest
+					? t('al.list.biggest', { shown: alliances.length, total })
+					: t('al.list.count', { shown: alliances.length, total })}
 			</p>
 			<ul>
 				{alliances.map((alliance) => (

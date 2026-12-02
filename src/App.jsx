@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Coffee } from 'lucide-react';
 import { useI18n } from './i18n/I18nContext';
 import { LANGUAGES } from './i18n/translations';
@@ -83,8 +83,19 @@ function LangToggle() {
 
 function ToolNav({ current, onSelect }) {
 	const { t } = useI18n();
+	const navRef = useRef(null);
+
+	// On a phone the tools are one strip scrolled sideways: bring the open one
+	// into view. The strip only scrolls there, so the desktop list is untouched.
+	useEffect(() => {
+		const nav = navRef.current;
+		const link = nav?.querySelector('[aria-current="page"]');
+		if (!link || nav.scrollWidth <= nav.clientWidth) return;
+		nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+	}, [current]);
+
 	return (
-		<nav className="tool-nav" aria-label={t('nav.label')}>
+		<nav className="tool-nav" aria-label={t('nav.label')} ref={navRef}>
 			{GROUPS.map(({ labelKey, tools }) => (
 				<div className="tool-nav-group" key={labelKey}>
 					<h2 className="tool-nav-title">{t(labelKey)}</h2>
@@ -137,7 +148,13 @@ function ToolHeader({ tool }) {
 							number: selection.universe,
 							lang: selection.lang.toUpperCase(),
 						})}
-						{dataAge !== null && ` · ${t('universe.age', { hours: dataAge })}`}
+						{dataAge !== null &&
+							` · ${
+								// Past two days, hours are hard to read: 146 h is six days.
+								dataAge >= 48
+									? t('universe.ageDays', { days: Math.round(dataAge / 24) })
+									: t('universe.age', { hours: dataAge })
+							}`}
 					</p>
 				)}
 			</div>

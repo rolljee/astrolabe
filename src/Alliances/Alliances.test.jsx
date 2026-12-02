@@ -69,11 +69,24 @@ beforeEach(() => {
 });
 
 describe('<Alliances />', () => {
-	it('does not search until a term is submitted', async () => {
+	it('does not search before anything is typed', async () => {
 		renderView(<Alliances />, { lang: 'en' });
 		await screen.findByLabelText('Community');
 		expect(searchAlliances).not.toHaveBeenCalled();
 		expect(screen.getByText(/Search for an alliance/)).toBeInTheDocument();
+	});
+
+	it('searches as you type, once the typing pauses', async () => {
+		const user = userEvent.setup();
+		renderView(<Alliances />, { lang: 'en' });
+		await user.type(await screen.findByRole('searchbox'), 'twa');
+
+		await waitFor(() => expect(searchAlliances).toHaveBeenCalledTimes(1));
+		expect(searchAlliances).toHaveBeenCalledWith(
+			expect.objectContaining({ search: 'twa' }),
+			expect.anything(),
+		);
+		expect(screen.queryByRole('button', { name: 'Search' })).not.toBeInTheDocument();
 	});
 
 	it('searches the selected universe', async () => {

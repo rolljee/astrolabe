@@ -113,6 +113,6 @@ describe('<UniversePicker />', () => {
 		renderWithI18n(<Harness />, { lang: 'en' });
 
 		const alert = await screen.findByRole('alert');
-		expect(alert).toHaveTextContent('upstream responded 502');
+		expect(alert).toHaveTextContent(/request failed|requête a échoué/);
 	});
 });

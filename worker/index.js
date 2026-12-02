@@ -206,8 +206,10 @@ async function handlePlayer(params) {
 	return parsePlayerData(await response.text());
 }
 
+// Without a search term, the biggest alliances: what a player opening the view
+// most likely wants to look at.
 async function handleAlliances(params) {
-	const search = requireParam(params, 'search');
+	const search = (params.get('search') ?? '').trim();
 	const { timestamp, alliances } = await fetchAlliances(resolveBase(params));
 	const matches = alliances.filter(
 		(alliance) => matchesSearch(alliance.name, search) || matchesSearch(alliance.tag, search),

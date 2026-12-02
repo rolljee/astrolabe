@@ -3,6 +3,7 @@ import React, { useEffect, useMemo } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import { fetchUniverses } from '../api/ogame';
 import { useApiData } from '../api/useApiData';
+import ApiError from './ApiError';
 
 // The universe preselected on arrival, on every view at once. The app has a
 // single user for now and this is the universe they play in, so landing on it
@@ -16,7 +17,7 @@ export const DEFAULT_UNIVERSE = { lang: 'fr', universe: '282' };
 // instead of refetching per community.
 function UniversePicker({ value, onChange }) {
 	const { t, lang } = useI18n();
-	const { data: universes, error, loading } = useApiData(
+	const { data: universes, error, loading, retry } = useApiData(
 		(signal) => fetchUniverses({}, { signal }),
 		[],
 	);
@@ -81,9 +82,7 @@ function UniversePicker({ value, onChange }) {
 	}
 	if (error) {
 		return (
-			<p className="api-error" role="alert">
-				{t('srv.error.universes')} <span className="api-error-detail">{error.message}</span>
-			</p>
+			<ApiError title={t('srv.error.universes')} error={error} onRetry={retry} />
 		);
 	}
 

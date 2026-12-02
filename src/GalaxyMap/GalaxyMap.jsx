@@ -19,6 +19,7 @@ import HeatmapControls from './components/HeatmapControls';
 import HeatmapGrid from './components/HeatmapGrid';
 import PlayerLocator from './components/PlayerLocator';
 import SystemDetail from './components/SystemDetail';
+import ApiError from '../components/ApiError';
 
 // A heatmap of where an universe's players actually live: one row per galaxy,
 // one cell per system, shaded by how crowded it is.
@@ -134,10 +135,7 @@ function GalaxyMap() {
 					<NeedsUniverse>
 						{roster.loading && <p className="help">{t('gm.loading')}</p>}
 						{roster.error && (
-							<p className="api-error" role="alert">
-								{t('gm.error.roster')}{' '}
-								<span className="api-error-detail">{roster.error.message}</span>
-							</p>
+							<ApiError title={t('gm.error.roster')} error={roster.error} onRetry={roster.retry} />
 						)}
 
 						{map && (

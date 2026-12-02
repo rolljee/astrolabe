@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { useApiData } from './useApiData';
 
 describe('useApiData', () => {
@@ -22,9 +22,21 @@ describe('useApiData', () => {
 		expect(result.current.loading).toBe(false);
 	});
 
+	it('runs the request again on retry', async () => {
+		const load = vi.fn().mockRejectedValueOnce(new Error('down')).mockResolvedValueOnce('payload');
+		const { result } = renderHook(() => useApiData(load, []));
+		await waitFor(() => expect(result.current.error).not.toBeNull());
+
+		act(() => result.current.retry());
+
+		await waitFor(() => expect(result.current.data).toBe('payload'));
+		expect(result.current.error).toBeNull();
+		expect(load).toHaveBeenCalledTimes(2);
+	});
+
 	it('does nothing when there is nothing to load', async () => {
 		const { result } = renderHook(() => useApiData(null, []));
-		expect(result.current).toEqual({ data: null, error: null, loading: false });
+		expect(result.current).toMatchObject({ data: null, error: null, loading: false });
 	});
 
 	it('aborts the in-flight request when the deps change', async () => {

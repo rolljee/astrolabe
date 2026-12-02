@@ -1,5 +1,27 @@
 import { describe, it, expect } from 'vitest';
-import { formatCoordinates, galaxyUrl, parseCoordinates } from './galaxy';
+import { coordinatesProblem, formatCoordinates, galaxyUrl, parseCoordinates } from './galaxy';
+
+describe('coordinatesProblem', () => {
+	const bounds = { galaxies: 6, systems: 499 };
+
+	it('says nothing about valid or empty coordinates', () => {
+		expect(coordinatesProblem('4:212:8', bounds)).toBeNull();
+		expect(coordinatesProblem('  ', bounds)).toBeNull();
+	});
+
+	it('names the part that is out of the universe', () => {
+		expect(coordinatesProblem('9:212:8', bounds)).toEqual({ key: 'galaxy', max: 6 });
+		expect(coordinatesProblem('4:600:8', bounds)).toEqual({ key: 'system', max: 499 });
+		expect(coordinatesProblem('4:212:16', bounds)).toEqual({ key: 'position', max: 15 });
+		expect(coordinatesProblem('4:212:16', { ...bounds, maxPosition: 16 })).toBeNull();
+	});
+
+	it('falls back to the format for anything unreadable', () => {
+		expect(coordinatesProblem('4:212', bounds)).toEqual({ key: 'format' });
+		expect(coordinatesProblem('0:1:1', bounds)).toEqual({ key: 'format' });
+		expect(coordinatesProblem('4::8', bounds)).toEqual({ key: 'format' });
+	});
+});
 
 describe('parseCoordinates', () => {
 	it('reads galaxy:system:position', () => {

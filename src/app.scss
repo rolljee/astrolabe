@@ -596,6 +596,32 @@ button {
 	color: var(--ink-2);
 }
 
+div.api-error {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+}
+
+.api-error-retry {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 4px 12px;
+	font-size: 14px;
+}
+
+.tool-report:focus {
+	outline: none;
+}
+
+// Shown only where the report falls under the settings (see the media query).
+.report-jump {
+	display: none;
+}
+
 // ---------------------------------------------------------------------------
 // Controls
 // ---------------------------------------------------------------------------
@@ -1047,6 +1073,58 @@ input::placeholder {
 	}
 }
 
+// The player's own planets, one click away under a coordinates field.
+.my-places {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.my-places-head,
+.my-places-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+}
+
+.my-places-label,
+.my-places-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	color: var(--ink-3);
+
+	svg {
+		flex: none;
+	}
+}
+
+.my-places-icon {
+	flex: none;
+	align-self: center;
+	color: var(--ink-3);
+}
+
+// A compact pick list: a player can hold twenty planets, too many for chips.
+.my-places-select {
+	min-height: 32px;
+	padding: 4px 8px;
+	border: 1px solid var(--rule-strong);
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--ink-2);
+	font-family: var(--font-figure);
+	font-size: 13px;
+	cursor: pointer;
+
+	&:hover {
+		border-color: var(--ink-3);
+		color: var(--ink);
+	}
+}
+
 .tr-destination {
 	display: flex;
 	flex-direction: column;
@@ -1056,13 +1134,15 @@ input::placeholder {
 		color: var(--ink-3);
 	}
 
-	.field:has(input[aria-invalid='true']) {
-		border-color: var(--loss);
-	}
+}
 
-	.help.is-invalid {
-		color: var(--loss);
-	}
+// Any field whose content cannot be used, and the line that says why.
+.field:has(input[aria-invalid='true']) {
+	border-color: var(--loss);
+}
+
+.help.is-invalid {
+	color: var(--loss);
 }
 
 // The verdict line: the one figure the tool exists to produce.
@@ -1853,8 +1933,10 @@ input::placeholder {
 	display: flex;
 	gap: 8px;
 
+	// min-width: 0 lets the field shrink, so the button stays on a phone screen.
 	.field {
 		flex: 1;
+		min-width: 0;
 	}
 
 	.btn {
@@ -2920,6 +3002,26 @@ input::placeholder {
 	.tool-grid-split .tool-report,
 	.tool-grid-data .tool-report {
 		position: static;
+	}
+
+	.report-jump {
+		position: fixed;
+		bottom: max(16px, env(safe-area-inset-bottom));
+		left: 50%;
+		z-index: 30;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 10px 18px;
+		border: 1px solid var(--signal);
+		border-radius: 999px;
+		background: var(--sheet-3);
+		color: var(--ink);
+		font-size: 15px;
+		font-weight: 700;
+		box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+		transform: translateX(-50%);
+		cursor: pointer;
 	}
 }
 

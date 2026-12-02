@@ -17,6 +17,22 @@ export function parseCoordinates(raw, { galaxies, systems, maxPosition = MAX_POS
 	return { galaxy, system, position };
 }
 
+// What is wrong with typed coordinates, so the message can say which part:
+// null when they are fine, or when nothing is typed (not an error yet).
+export function coordinatesProblem(raw, { galaxies, systems, maxPosition = MAX_POSITION } = {}) {
+	const text = String(raw ?? '').trim();
+	if (text === '') return null;
+	const parts = text.split(':');
+	if (parts.length !== 3) return { key: 'format' };
+
+	const [galaxy, system, position] = parts.map((part) => Number(part.trim()));
+	if (![galaxy, system, position].every((n) => Number.isInteger(n) && n > 0)) return { key: 'format' };
+	if (galaxies && galaxy > galaxies) return { key: 'galaxy', max: galaxies };
+	if (systems && system > systems) return { key: 'system', max: systems };
+	if (position > maxPosition) return { key: 'position', max: maxPosition };
+	return null;
+}
+
 export function formatCoordinates({ galaxy, system, position }) {
 	return `${galaxy}:${system}:${position}`;
 }

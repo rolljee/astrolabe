@@ -324,8 +324,13 @@ describe('GET /alliances', () => {
 		expect(alliances[0].tag).toBe('OTH');
 	});
 
-	it('requires a search term', async () => {
-		expect((await get('/alliances?universe=172&lang=fr')).status).toBe(400);
+	it('lists the biggest alliances without a search term', async () => {
+		const response = await get('/alliances?universe=172&lang=fr');
+		expect(response.status).toBe(200);
+		const { alliances, total } = await response.json();
+		expect(total).toBeGreaterThan(1);
+		const counts = alliances.map(({ memberCount }) => memberCount);
+		expect(counts).toEqual([...counts].sort((a, b) => b - a));
 	});
 });
 

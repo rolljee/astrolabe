@@ -9,6 +9,7 @@ import { coordsAge, filterRoster, sortRoster } from './model';
 import PlayerFilters from './components/PlayerFilters';
 import PlayerList from './components/PlayerList';
 import PlayerDetail from './components/PlayerDetail';
+import ApiError from '../components/ApiError';
 
 const NO_FILTERS = { query: '', galaxy: '', system: '', statuses: [], sort: 'name' };
 
@@ -67,10 +68,7 @@ function Players() {
 					<NeedsUniverse>
 						{roster.loading && <p className="help">{t('pl.loading')}</p>}
 						{roster.error && (
-							<p className="api-error" role="alert">
-								{t('pl.error.roster')}{' '}
-								<span className="api-error-detail">{roster.error.message}</span>
-							</p>
+							<ApiError title={t('pl.error.roster')} error={roster.error} onRetry={roster.retry} />
 						)}
 
 						{roster.data && (
@@ -97,10 +95,7 @@ function Players() {
 				<>
 					{detail.loading && <p className="help">{t('pl.loading.detail')}</p>}
 					{detail.error && (
-						<p className="api-error" role="alert">
-							{t('pl.error.detail')}{' '}
-							<span className="api-error-detail">{detail.error.message}</span>
-						</p>
+						<ApiError title={t('pl.error.detail')} error={detail.error} onRetry={detail.retry} />
 					)}
 					{detail.data ? (
 						<PlayerDetail player={detail.data} selection={selection} />

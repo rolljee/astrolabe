@@ -10,7 +10,7 @@ export const translations = {
 		'nav.trader': 'Commerce',
 		'nav.moonbreak': 'Destruction de lune',
 		'nav.expeditions': 'Expéditions',
-		'nav.moonlock': 'Verrou de lune',
+		'nav.moonlock': 'Lunage',
 		'nav.flight': 'Temps de vol',
 		'nav.combat': 'Simulateur de combat',
 		'nav.players': 'Joueurs',
@@ -87,6 +87,26 @@ export const translations = {
 		'destination.invalid':
 			'Coordonnées invalides : format galaxie:système:position, par exemple 2:5:15. Elles ne seront pas copiées.',
 		'destination.open': 'Ouvrir {coords} dans la vue galaxie',
+		'destination.notCopied': 'Elles ne seront pas copiées.',
+		'coords.problem.format': 'Format galaxie:système:position, par exemple 2:106:15.',
+		'coords.problem.galaxy': 'Galaxie hors de l’univers : il n’y en a que {max}.',
+		'coords.problem.system': 'Système hors de l’univers : il n’y en a que {max} par galaxie.',
+		'coords.problem.position': 'Position hors limites : {max} au plus.',
+		'coords.problem.of': '{field} : {problem}',
+
+		'home.add': 'Mes planètes : choisir mon joueur',
+		'home.label': 'Planètes de {name}…',
+		'home.places': 'Mes planètes',
+		'home.player': 'Mon joueur',
+		'home.placeholder': 'Tape le début de ton pseudo',
+		'home.none': 'Aucun joueur de ce nom dans cet univers.',
+		'home.change': 'Changer',
+		'home.cancel': 'Annuler',
+		'home.forget': 'Oublier mon joueur',
+		'home.loading': 'Chargement de tes planètes…',
+		'home.error': 'Annuaire injoignable : tape les coordonnées à la main.',
+		'home.missing': '{name} n’apparaît plus dans cet univers.',
+		'home.hasMoon': 'lune',
 
 		'mb.title': 'Destruction de lune',
 		'mb.intro':
@@ -224,6 +244,7 @@ export const translations = {
 		'pl.list.capped':
 			'{shown} premiers affichés, sur {matching} joueur(s) retenus ({total} dans l’univers) — affine le filtre pour voir les autres.',
 		'pl.list.empty': 'Aucun joueur ne correspond.',
+		'pl.list.more': 'Afficher {count} de plus',
 
 		'pl.loading': "Chargement de l'annuaire de l'univers…",
 		'pl.loading.detail': 'Chargement du joueur…',
@@ -370,7 +391,7 @@ export const translations = {
 		'ml.coords.range':
 			'Format galaxie:système:position — de 1:1:1 à {galaxies}:{systems}:{positions}.',
 
-		'ml.result.title': 'Verrou de lune',
+		'ml.result.title': 'Lunage',
 		'ml.result.debris': 'Débris des vaisseaux : {percent} %',
 		'ml.result.threshold': 'Pour atteindre {debris} de débris, soit {chance} % de chances de lune.',
 		'ml.result.copy': 'Copier le lien',
@@ -528,6 +549,12 @@ export const translations = {
 		'srv.loading': 'Chargement des réglages…',
 		'srv.error.universes': 'Impossible de charger la liste des univers.',
 		'srv.error.data': 'Impossible de charger les réglages de cet univers.',
+		'api.unreachable': 'Le serveur de données ne répond pas : vérifie ta connexion, puis réessaie.',
+		'api.notFound': 'Cet univers est introuvable : il a peut-être fermé ou fusionné.',
+		'api.upstream': 'Les serveurs de Gameforge ne répondent pas pour le moment.',
+		'api.failed': 'La requête a échoué.',
+		'api.retry': 'Réessayer',
+		'report.jump': 'Voir le résultat',
 
 		'srv.group.universe': 'Univers',
 		'srv.group.speed': 'Vitesses',
@@ -577,7 +604,7 @@ export const translations = {
 		'nav.trader': 'Trade',
 		'nav.moonbreak': 'Moonbreak',
 		'nav.expeditions': 'Expeditions',
-		'nav.moonlock': 'Moon lock',
+		'nav.moonlock': 'Moon shot',
 		'nav.flight': 'Flight times',
 		'nav.combat': 'Combat simulator',
 		'nav.players': 'Players',
@@ -653,6 +680,26 @@ export const translations = {
 		'destination.invalid':
 			'Invalid coordinates: use galaxy:system:position, for example 2:5:15. They will not be copied.',
 		'destination.open': 'Open {coords} in the galaxy view',
+		'destination.notCopied': 'They will not be copied.',
+		'coords.problem.format': 'Format galaxy:system:position, for example 2:106:15.',
+		'coords.problem.galaxy': 'Galaxy out of the universe: it only has {max}.',
+		'coords.problem.system': 'System out of the universe: there are only {max} per galaxy.',
+		'coords.problem.position': 'Position out of range: {max} at most.',
+		'coords.problem.of': '{field}: {problem}',
+
+		'home.add': 'My planets: pick my player',
+		'home.label': '{name}’s planets…',
+		'home.places': 'My planets',
+		'home.player': 'My player',
+		'home.placeholder': 'Type the start of your name',
+		'home.none': 'No player by that name in this universe.',
+		'home.change': 'Change',
+		'home.cancel': 'Cancel',
+		'home.forget': 'Forget my player',
+		'home.loading': 'Loading your planets…',
+		'home.error': 'Roster unreachable: type the coordinates by hand.',
+		'home.missing': '{name} no longer shows up in this universe.',
+		'home.hasMoon': 'moon',
 
 		'mb.title': 'Moonbreak',
 		'mb.intro':
@@ -789,6 +836,7 @@ export const translations = {
 		'pl.list.capped':
 			'First {shown} shown, out of {matching} matching player(s) ({total} in the universe) — narrow the filter to see the rest.',
 		'pl.list.empty': 'No player matches.',
+		'pl.list.more': 'Show {count} more',
 
 		'pl.loading': "Loading the universe's roster…",
 		'pl.loading.detail': 'Loading the player…',
@@ -931,7 +979,7 @@ export const translations = {
 		'ml.coords.range':
 			'Format galaxy:system:position — from 1:1:1 to {galaxies}:{systems}:{positions}.',
 
-		'ml.result.title': 'Moon lock',
+		'ml.result.title': 'Moon shot',
 		'ml.result.debris': 'Ship debris: {percent}%',
 		'ml.result.threshold': 'To reach {debris} debris, i.e. a {chance}% moon chance.',
 		'ml.result.copy': 'Copy the link',
@@ -1088,6 +1136,12 @@ export const translations = {
 		'srv.loading': 'Loading settings…',
 		'srv.error.universes': 'Could not load the universe list.',
 		'srv.error.data': 'Could not load this universe’s settings.',
+		'api.unreachable': 'The data server does not answer: check your connection, then try again.',
+		'api.notFound': 'This universe cannot be found: it may have closed or merged.',
+		'api.upstream': 'Gameforge’s servers are not answering right now.',
+		'api.failed': 'The request failed.',
+		'api.retry': 'Try again',
+		'report.jump': 'See the result',
 
 		'srv.group.universe': 'Universe',
 		'srv.group.speed': 'Speeds',

@@ -1,6 +1,8 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderView, screen, userEvent, waitFor } from '../test/utils';
+import { render, renderView, screen, userEvent, waitFor } from '../test/utils';
+import { I18nProvider } from '../i18n/I18nContext';
+import { UniverseProvider } from '../universe/UniverseContext';
 import Flight from './Flight';
 import { fetchServerData, fetchUniverses } from '../api/ogame';
 
@@ -31,21 +33,59 @@ beforeEach(() => {
 	fetchServerData.mockResolvedValue(ASTRID);
 });
 
-async function fillRoute(user) {
+async function fillRoute(user, { from = /^From/, to = /^To/ } = {}) {
 	// Pasted from the game, brackets included.
-	await user.clear(screen.getByLabelText(/^From/));
+	await user.clear(screen.getByLabelText(from));
 	await user.paste('[2:106:15]');
-	expect(screen.getByLabelText(/^From/)).toHaveValue('2:106:15');
-	await user.clear(screen.getByLabelText(/^To/));
-	await user.type(screen.getByLabelText(/^To/), '2:110:16');
+	expect(screen.getByLabelText(from)).toHaveValue('2:106:15');
+	await user.clear(screen.getByLabelText(to));
+	await user.type(screen.getByLabelText(to), '2:110:16');
 }
 
 describe('<Flight />', () => {
-	it('starts on 1:1:1 to 1:1:1, so the table shows at once', async () => {
+	it('names the field and the part of the coordinates that is wrong', async () => {
+		const user = userEvent.setup();
 		renderView(<Flight />, { lang: 'en' });
-		expect(screen.getByLabelText(/^From/)).toHaveValue('1:1:1');
-		expect(screen.getByLabelText(/^To/)).toHaveValue('1:1:1');
-		expect(await screen.findByText(/Distance 5 /)).toBeInTheDocument();
+		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		await screen.findByText(/to 6:499:16/);
+		await user.clear(screen.getByLabelText(/^To/));
+		await user.type(screen.getByLabelText(/^To/), '2:600:1');
+		expect(
+			screen.getByText('To: System out of the universe: there are only 499 per galaxy.'),
+		).toBeInTheDocument();
+		expect(screen.getByLabelText(/^To/)).toHaveAttribute('aria-invalid', 'true');
+	});
+
+	it('starts with an empty route instead of a made-up one', async () => {
+		renderView(<Flight />, { lang: 'en' });
+		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		expect(screen.getByLabelText(/^From/)).toHaveValue('');
+		expect(screen.getByLabelText(/^To/)).toHaveValue('');
+		expect(await screen.findByText(/once both coordinates are filled in/)).toBeInTheDocument();
+	});
+
+	it('remembers the route, the techs and the class for the next visit', async () => {
+		const user = userEvent.setup();
+		const { unmount } = renderView(<Flight />, { lang: 'en' });
+		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		await fillRoute(user);
+		await user.type(screen.getByLabelText(/^Hyperspace/), '12');
+		await user.click(screen.getByRole('button', { name: 'General' }));
+		unmount();
+
+		// renderView forgets the universe; the picker lands on the same one.
+		localStorage.setItem('og_ui_universe', JSON.stringify({ lang: 'fr', universe: '282' }));
+		render(
+			<I18nProvider>
+				<UniverseProvider>
+					<Flight />
+				</UniverseProvider>
+			</I18nProvider>,
+		);
+		expect(screen.getByLabelText(/^From/)).toHaveValue('2:106:15');
+		expect(screen.getByLabelText(/^To/)).toHaveValue('2:110:16');
+		expect(screen.getByLabelText(/^Hyperspace/)).toHaveValue('12');
+		expect(screen.getByRole('button', { name: 'General' })).toHaveAttribute('aria-pressed', 'true');
 	});
 
 	it('asks for both coordinates before showing durations', async () => {
@@ -57,7 +97,10 @@ describe('<Flight />', () => {
 	});
 
 	it('hides the mission when the universe has one fleet speed', async () => {
+		const user = userEvent.setup();
 		renderView(<Flight />, { lang: 'en' });
+		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		await fillRoute(user);
 		expect(await screen.findByText(/universe ×2/)).toBeInTheDocument();
 		expect(screen.queryByRole('group', { name: /^Mission/ })).not.toBeInTheDocument();
 	});
@@ -67,6 +110,7 @@ describe('<Flight />', () => {
 		fetchServerData.mockResolvedValue({ ...ASTRID, speedFleetWar: 3, speedFleetHolding: 1 });
 		renderView(<Flight />, { lang: 'fr' });
 		expect(await screen.findByRole('button', { name: 'Guerre ×3' })).toHaveAttribute('aria-pressed', 'true');
+		await fillRoute(user, { from: /^Départ/, to: /^Arrivée/ });
 		expect(screen.getByText(/univers ×3/)).toBeInTheDocument();
 		await user.click(screen.getByRole('button', { name: 'Pacifique ×2' }));
 		expect(screen.getByText(/univers ×2/)).toBeInTheDocument();
@@ -101,6 +145,7 @@ describe('<Flight />', () => {
 		const user = userEvent.setup();
 		renderView(<Flight />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
+		await fillRoute(user);
 		// Light Fighter, no drive: speed 12 500.
 		await user.click(screen.getByRole('button', { name: 'Light Fighter' }));
 		expect(await screen.findByText(/speed 12\.500 /)).toBeInTheDocument();

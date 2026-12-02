@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Crosshair } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import { MAX_FLIGHT_POSITION } from '../formulas';
+import MyPlaces from '../../universe/MyPlaces';
 
 // Coordinates are three numbers and two colons: the brackets the game writes
 // around them ([2:106:15]) go away on paste.
@@ -29,6 +30,7 @@ function RouteInput({ origin, target, onOriginChange, onTargetChange, data }) {
 					aria-describedby="fl-route-range"
 				/>
 			</label>
+			<MyPlaces current={{ coords: origin }} onPick={({ coords }) => onOriginChange(coords)} />
 			<label className="field">
 				<span className="field-label">
 					<Crosshair size={18} aria-hidden="true" />
@@ -44,6 +46,7 @@ function RouteInput({ origin, target, onOriginChange, onTargetChange, data }) {
 					aria-describedby="fl-route-range"
 				/>
 			</label>
+			<MyPlaces current={{ coords: target }} onPick={({ coords }) => onTargetChange(coords)} />
 			<p className="help" id="fl-route-range">
 				{galaxies && systems
 					? t('fl.route.range', { galaxies, systems, positions: MAX_FLIGHT_POSITION })

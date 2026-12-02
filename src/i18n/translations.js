@@ -87,6 +87,20 @@ export const translations = {
 			'Coordonnées invalides : format galaxie:système:position, par exemple 2:5:15. Elles ne seront pas copiées.',
 		'destination.open': 'Ouvrir {coords} dans la vue galaxie',
 
+		'home.add': 'Mes planètes : choisir mon joueur',
+		'home.label': 'Planètes de {name}…',
+		'home.places': 'Mes planètes',
+		'home.player': 'Mon joueur',
+		'home.placeholder': 'Tape le début de ton pseudo',
+		'home.none': 'Aucun joueur de ce nom dans cet univers.',
+		'home.change': 'Changer',
+		'home.cancel': 'Annuler',
+		'home.forget': 'Oublier mon joueur',
+		'home.loading': 'Chargement de tes planètes…',
+		'home.error': 'Annuaire injoignable : tape les coordonnées à la main.',
+		'home.missing': '{name} n’apparaît plus dans cet univers.',
+		'home.hasMoon': 'lune',
+
 		'mb.title': 'Destruction de lune',
 		'mb.intro':
 			"Estime tes chances de détruire une lune à l'étoile de la mort, et les pertes que ça va te coûter. Plus la lune est grosse, plus elle est dure à casser — mais plus elle résiste à tes RIP.",
@@ -651,6 +665,20 @@ export const translations = {
 		'destination.invalid':
 			'Invalid coordinates: use galaxy:system:position, for example 2:5:15. They will not be copied.',
 		'destination.open': 'Open {coords} in the galaxy view',
+
+		'home.add': 'My planets: pick my player',
+		'home.label': '{name}’s planets…',
+		'home.places': 'My planets',
+		'home.player': 'My player',
+		'home.placeholder': 'Type the start of your name',
+		'home.none': 'No player by that name in this universe.',
+		'home.change': 'Change',
+		'home.cancel': 'Cancel',
+		'home.forget': 'Forget my player',
+		'home.loading': 'Loading your planets…',
+		'home.error': 'Roster unreachable: type the coordinates by hand.',
+		'home.missing': '{name} no longer shows up in this universe.',
+		'home.hasMoon': 'moon',
 
 		'mb.title': 'Moonbreak',
 		'mb.intro':

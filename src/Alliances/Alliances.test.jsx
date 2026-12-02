@@ -69,10 +69,25 @@ beforeEach(() => {
 });
 
 describe('<Alliances />', () => {
-	it('does not search before anything is typed', async () => {
+	it('lists the biggest alliances before anything is typed', async () => {
 		renderView(<Alliances />, { lang: 'en' });
-		await screen.findByLabelText('Community');
-		expect(searchAlliances).not.toHaveBeenCalled();
+		await waitFor(() =>
+			expect(searchAlliances).toHaveBeenCalledWith(
+				expect.objectContaining({ search: '' }),
+				expect.anything(),
+			),
+		);
+		expect(await screen.findByText(/The 2 biggest of 2 alliances/)).toBeInTheDocument();
+		expect(screen.getByText(/Pick an alliance|Choose an alliance/)).toBeInTheDocument();
+	});
+
+	it('waits for a term when the worker cannot list without one', async () => {
+		searchAlliances.mockImplementation(({ search: term }) =>
+			term ? Promise.resolve(RESULTS) : Promise.reject(new Error('missing parameter: search')),
+		);
+		renderView(<Alliances />, { lang: 'en' });
+		await waitFor(() => expect(searchAlliances).toHaveBeenCalled());
+		expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 		expect(screen.getByText(/Search for an alliance/)).toBeInTheDocument();
 	});
 
@@ -81,11 +96,14 @@ describe('<Alliances />', () => {
 		renderView(<Alliances />, { lang: 'en' });
 		await user.type(await screen.findByRole('searchbox'), 'twa');
 
-		await waitFor(() => expect(searchAlliances).toHaveBeenCalledTimes(1));
-		expect(searchAlliances).toHaveBeenCalledWith(
-			expect.objectContaining({ search: 'twa' }),
-			expect.anything(),
+		await waitFor(() =>
+			expect(searchAlliances).toHaveBeenLastCalledWith(
+				expect.objectContaining({ search: 'twa' }),
+				expect.anything(),
+			),
 		);
+		// Once for the biggest alliances, once for the term: not per keystroke.
+		expect(searchAlliances).toHaveBeenCalledTimes(2);
 		expect(screen.queryByRole('button', { name: 'Search' })).not.toBeInTheDocument();
 	});
 

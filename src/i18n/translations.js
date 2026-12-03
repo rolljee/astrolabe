@@ -107,6 +107,7 @@ export const translations = {
 		'home.error': 'Annuaire injoignable : tape les coordonnées à la main.',
 		'home.missing': '{name} n’apparaît plus dans cet univers.',
 		'home.hasMoon': 'lune',
+		'home.asOf': 'Positions du {date}, mises à jour une fois par semaine par Gameforge.',
 
 		'mb.title': 'Destruction de lune',
 		'mb.intro':
@@ -700,6 +701,7 @@ export const translations = {
 		'home.error': 'Roster unreachable: type the coordinates by hand.',
 		'home.missing': '{name} no longer shows up in this universe.',
 		'home.hasMoon': 'moon',
+		'home.asOf': 'Positions as of {date}, refreshed weekly by Gameforge.',
 
 		'mb.title': 'Moonbreak',
 		'mb.intro':

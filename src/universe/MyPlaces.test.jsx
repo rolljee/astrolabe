@@ -107,6 +107,15 @@ describe('<MyPlaces />', () => {
 		expect(JSON.parse(localStorage.getItem('og_ui_home@fr-282'))).toEqual({ id: '102378', name: 'Rolljee' });
 	});
 
+	it('dates the positions, which Gameforge refreshes weekly', async () => {
+		const user = userEvent.setup();
+		// 26 Nov 2026, 12:33 UTC
+		fetchRoster.mockResolvedValue({ ...ROSTER, coordsTimestamp: 1795696429 });
+		renderView(<Field />, { lang: 'en' });
+		await pickPlayer(user);
+		expect(await screen.findByText(/Positions as of .*26.*refreshed weekly/)).toBeInTheDocument();
+	});
+
 	it('can forget the player', async () => {
 		const user = userEvent.setup();
 		renderView(<Field />, { lang: 'en' });

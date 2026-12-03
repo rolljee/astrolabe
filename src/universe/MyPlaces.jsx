@@ -40,7 +40,7 @@ export function placesOf(player, moons = 'none') {
 // The player's own planets, a pick away under a coordinates field. The player
 // is picked once per universe, here, and remembered for every tool.
 function MyPlaces({ onPick, moons = 'none', current }) {
-	const { t } = useI18n();
+	const { t, lang } = useI18n();
 	const { selection, home, setHome } = useUniverse();
 	const [editing, setEditing] = useState(false);
 	const wanted = Boolean(selection.universe) && (editing || home !== null);
@@ -122,6 +122,14 @@ function MyPlaces({ onPick, moons = 'none', current }) {
 	const player = players.find(({ id }) => String(id) === String(home.id));
 	const places = placesOf(player, moons);
 	const picked = places.some(({ coords }) => coords === current?.coords) ? current.coords : '';
+	// universe.xml is regenerated weekly: a colony founded since is not listed
+	// yet, so the date says why instead of the list looking wrong.
+	const coordsDate = roster.data?.coordsTimestamp
+		? new Date(roster.data.coordsTimestamp * 1000).toLocaleDateString(lang, {
+				day: 'numeric',
+				month: 'short',
+			})
+		: null;
 
 	return (
 		<div className="my-places">
@@ -151,6 +159,7 @@ function MyPlaces({ onPick, moons = 'none', current }) {
 			{roster.loading && <p className="help">{t('home.loading')}</p>}
 			{roster.error && <p className="help is-invalid">{t('home.error')}</p>}
 			{roster.data && !player && <p className="help">{t('home.missing', { name: home.name })}</p>}
+			{player && coordsDate && <p className="help">{t('home.asOf', { date: coordsDate })}</p>}
 		</div>
 	);
 }

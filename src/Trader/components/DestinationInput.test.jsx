@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { describe, it, expect } from 'vitest';
-import { renderWithI18n, screen, userEvent } from '../../test/utils';
+import { coordsBoxes, coordsValue, renderWithI18n, screen, userEvent } from '../../test/utils';
 import DestinationInput from './DestinationInput';
 
 function Harness() {
@@ -12,20 +12,20 @@ describe('<DestinationInput />', () => {
 	it('strips the brackets pasted from the game', async () => {
 		const user = userEvent.setup();
 		renderWithI18n(<Harness />);
-		const input = screen.getByRole('textbox', { name: /Coordinates/ });
-		await user.click(input);
+		const boxes = coordsBoxes(/Coordinates/);
+		await user.click(boxes[0]);
 		await user.paste('[2:5:15]');
-		expect(input).toHaveValue('2:5:15');
-		expect(input).toHaveAttribute('aria-invalid', 'false');
+		expect(coordsValue(/Coordinates/)).toBe('2:5:15');
+		boxes.forEach((box) => expect(box).toHaveAttribute('aria-invalid', 'false'));
 	});
 
-	it('flags malformed coordinates', async () => {
+	it('flags incomplete coordinates', async () => {
 		const user = userEvent.setup();
 		renderWithI18n(<Harness />);
-		const input = screen.getByRole('textbox', { name: /Coordinates/ });
-		await user.type(input, '2:5');
-		expect(input).toHaveAttribute('aria-invalid', 'true');
-		expect(screen.getByText(/Invalid coordinates/)).toBeInTheDocument();
+		const boxes = coordsBoxes(/Coordinates/);
+		await user.type(boxes[0], '2:5');
+		expect(boxes[2]).toHaveAttribute('aria-invalid', 'true');
+		expect(screen.getByText(/Incomplete coordinates/)).toBeInTheDocument();
 	});
 
 	it('switches between planet and moon', async () => {

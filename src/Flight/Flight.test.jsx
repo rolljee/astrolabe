@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, renderView, screen, userEvent, waitFor } from '../test/utils';
+import { coordsBoxes, coordsValue, render, renderView, screen, userEvent, waitFor } from '../test/utils';
 import { I18nProvider } from '../i18n/I18nContext';
 import { UniverseProvider } from '../universe/UniverseContext';
 import Flight from './Flight';
@@ -35,11 +35,10 @@ beforeEach(() => {
 
 async function fillRoute(user, { from = /^From/, to = /^To/ } = {}) {
 	// Pasted from the game, brackets included.
-	await user.clear(screen.getByLabelText(from));
+	await user.click(coordsBoxes(from)[0]);
 	await user.paste('[2:106:15]');
-	expect(screen.getByLabelText(from)).toHaveValue('2:106:15');
-	await user.clear(screen.getByLabelText(to));
-	await user.type(screen.getByLabelText(to), '2:110:16');
+	expect(coordsValue(from)).toBe('2:106:15');
+	await user.type(coordsBoxes(to)[0], '2:110:16');
 }
 
 describe('<Flight />', () => {
@@ -48,19 +47,19 @@ describe('<Flight />', () => {
 		renderView(<Flight />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
 		await screen.findByText(/to 6:499:16/);
-		await user.clear(screen.getByLabelText(/^To/));
-		await user.type(screen.getByLabelText(/^To/), '2:600:1');
+		await user.type(coordsBoxes(/^To/)[0], '2:600:1');
 		expect(
 			screen.getByText('To: System out of the universe: there are only 499 per galaxy.'),
 		).toBeInTheDocument();
-		expect(screen.getByLabelText(/^To/)).toHaveAttribute('aria-invalid', 'true');
+		expect(coordsBoxes(/^To/)[1]).toHaveAttribute('aria-invalid', 'true');
+		expect(coordsBoxes(/^To/)[0]).toHaveAttribute('aria-invalid', 'false');
 	});
 
 	it('starts with an empty route instead of a made-up one', async () => {
 		renderView(<Flight />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
-		expect(screen.getByLabelText(/^From/)).toHaveValue('');
-		expect(screen.getByLabelText(/^To/)).toHaveValue('');
+		expect(coordsValue(/^From/)).toBe('::');
+		expect(coordsValue(/^To/)).toBe('::');
 		expect(await screen.findByText(/once both coordinates are filled in/)).toBeInTheDocument();
 	});
 
@@ -82,8 +81,8 @@ describe('<Flight />', () => {
 				</UniverseProvider>
 			</I18nProvider>,
 		);
-		expect(screen.getByLabelText(/^From/)).toHaveValue('2:106:15');
-		expect(screen.getByLabelText(/^To/)).toHaveValue('2:110:16');
+		expect(coordsValue(/^From/)).toBe('2:106:15');
+		expect(coordsValue(/^To/)).toBe('2:110:16');
 		expect(screen.getByLabelText(/^Hyperspace/)).toHaveValue('12');
 		expect(screen.getByRole('button', { name: 'General' })).toHaveAttribute('aria-pressed', 'true');
 	});
@@ -92,7 +91,7 @@ describe('<Flight />', () => {
 		const user = userEvent.setup();
 		renderView(<Flight />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
-		await user.clear(screen.getByLabelText(/^To/));
+		await user.type(coordsBoxes(/^From/)[0], '2:106:15');
 		expect(await screen.findByText(/once both coordinates are filled in/)).toBeInTheDocument();
 	});
 

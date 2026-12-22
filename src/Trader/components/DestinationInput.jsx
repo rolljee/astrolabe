@@ -2,10 +2,8 @@ import React from 'react';
 import { MapPin, Globe, Moon } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import { coordinatesProblem } from '../../components/galaxy';
+import CoordinatesField from '../../components/CoordinatesField';
 import MyPlaces from '../../universe/MyPlaces';
-
-// Coordinates pasted from the game lose their brackets ([2:5:15]).
-const clean = (raw) => raw.replace(/[^\d:]/g, '');
 
 function DestinationInput({ value, onChange }) {
 	const { t } = useI18n();
@@ -20,22 +18,14 @@ function DestinationInput({ value, onChange }) {
 
 	return (
 		<div className="tr-destination">
-			<label className="field">
-				<span className="field-label">
-					<MapPin size={18} aria-hidden="true" />
-					{t('destination.coords')}
-				</span>
-				<input
-					type="text"
-					inputMode="numeric"
-					autoComplete="off"
-					placeholder="2:5:15"
-					value={value.coords}
-					onChange={(e) => onChange({ ...value, coords: clean(e.target.value) })}
-					aria-invalid={invalid}
-					aria-describedby="tr-destination-help"
-				/>
-			</label>
+			<CoordinatesField
+				label={t('destination.coords')}
+				Icon={MapPin}
+				value={value.coords}
+				onChange={(coords) => onChange({ ...value, coords })}
+				problem={problem}
+				describedBy="tr-destination-help"
+			/>
 			<MyPlaces moons="mark" current={value} onPick={({ coords }) => onChange({ ...value, coords })} />
 			<div className="chips" role="group" aria-label={t('destination.type')}>
 				{[

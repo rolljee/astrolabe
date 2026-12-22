@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderView, screen, userEvent, waitFor } from '../test/utils';
+import { coordsBoxes, renderView, screen, userEvent, waitFor } from '../test/utils';
 import MoonLock from './MoonLock';
 import { fetchServerData, fetchUniverses } from '../api/ogame';
 
@@ -37,9 +37,9 @@ describe('<MoonLock />', () => {
 		renderView(<MoonLock />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
 		await screen.findByText(/to 7:499:15/);
-		await user.type(screen.getByLabelText(/^Position/), '9:212:8');
+		await user.type(coordsBoxes(/^Position/)[0], '9:212:8');
 		expect(screen.getByText('Galaxy out of the universe: it only has 7.')).toBeInTheDocument();
-		expect(screen.getByLabelText(/^Position/)).toHaveAttribute('aria-invalid', 'true');
+		expect(coordsBoxes(/^Position/)[0]).toHaveAttribute('aria-invalid', 'true');
 	});
 
 	it('asks for coordinates before computing anything', async () => {
@@ -53,7 +53,7 @@ describe('<MoonLock />', () => {
 		renderView(<MoonLock />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
 
-		await user.type(screen.getByLabelText(/Position/), '4:212:8');
+		await user.type(coordsBoxes(/^Position/)[0], '4:212:8');
 
 		const link = await screen.findByRole('link', { name: '4:212:8' });
 		expect(link).toHaveAttribute(
@@ -72,7 +72,7 @@ describe('<MoonLock />', () => {
 		renderView(<MoonLock />, { lang: 'fr' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
 
-		await user.type(screen.getByLabelText(/Position/), '4:212:8');
+		await user.type(coordsBoxes(/^Position/)[0], '4:212:8');
 
 		expect(await screen.findByText('Chasseur léger')).toBeInTheDocument();
 		expect(screen.getByText("Sonde d'espionnage")).toBeInTheDocument();
@@ -84,7 +84,7 @@ describe('<MoonLock />', () => {
 		renderView(<MoonLock />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
 
-		await user.type(screen.getByLabelText(/Position/), '4:212:8');
+		await user.type(coordsBoxes(/^Position/)[0], '4:212:8');
 
 		expect(await screen.findByText('500')).toBeInTheDocument();
 		expect(screen.getByText('Ship debris: 100%')).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe('<MoonLock />', () => {
 		const copy = (await import('copy-to-clipboard')).default;
 		renderView(<MoonLock />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
-		await user.type(screen.getByLabelText(/Position/), '4:212:8');
+		await user.type(coordsBoxes(/^Position/)[0], '4:212:8');
 
 		await user.click(screen.getByRole('button', { name: 'Copy the link' }));
 
@@ -107,7 +107,7 @@ describe('<MoonLock />', () => {
 		renderView(<MoonLock />, { lang: 'en' });
 		await waitFor(() => expect(fetchServerData).toHaveBeenCalled());
 
-		await user.type(screen.getByLabelText(/Position/), '9:1:1');
+		await user.type(coordsBoxes(/^Position/)[0], '9:1:1');
 
 		expect(screen.getByText(/Enter valid coordinates/)).toBeInTheDocument();
 	});

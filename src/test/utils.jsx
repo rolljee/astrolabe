@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { I18nProvider } from '../i18n/I18nContext';
 import {
 	UNIVERSE_STORAGE_KEY,
@@ -33,6 +33,15 @@ export function renderView(ui, options) {
 		</>,
 		options,
 	);
+}
+
+// The three boxes of a coordinates field, found by the field's label.
+export function coordsBoxes(name) {
+	return within(screen.getByRole('group', { name })).getAllByRole('textbox');
+}
+
+export function coordsValue(name) {
+	return coordsBoxes(name).map((box) => box.value).join(':');
 }
 
 export * from '@testing-library/react';

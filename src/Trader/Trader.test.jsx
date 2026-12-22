@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { renderWithI18n, screen, fireEvent, userEvent } from '../test/utils';
+import { coordsBoxes, coordsValue, renderWithI18n, screen, fireEvent, userEvent } from '../test/utils';
 import Trader from './Trader';
 
 vi.mock('copy-to-clipboard', () => ({ default: vi.fn() }));
@@ -164,12 +164,12 @@ describe('<Trader />', () => {
 	it('remembers the delivery point between visits', async () => {
 		const user = userEvent.setup();
 		const { unmount } = renderWithI18n(<Trader />);
-		await user.type(screen.getByRole('textbox', { name: /Coordinates/ }), '2:5:15');
+		await user.type(coordsBoxes(/Coordinates/)[0], '2:5:15');
 		await user.click(screen.getByRole('button', { name: 'Moon' }));
 		unmount();
 
 		renderWithI18n(<Trader />);
-		expect(screen.getByRole('textbox', { name: /Coordinates/ })).toHaveValue('2:5:15');
+		expect(coordsValue(/Coordinates/)).toBe('2:5:15');
 		expect(screen.getByRole('button', { name: 'Moon' })).toHaveAttribute('aria-pressed', 'true');
 	});
 });

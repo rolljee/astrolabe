@@ -83,12 +83,15 @@ export const translations = {
 		'destination.type': 'Type de destination',
 		'destination.planet': 'Planète',
 		'destination.moon': 'Lune',
-		'destination.hint': 'Format galaxie:système:position, par exemple 2:5:15.',
+		'destination.hint': 'Galaxie, système et position, par exemple 2:5:15.',
 		'destination.invalid':
-			'Coordonnées invalides : format galaxie:système:position, par exemple 2:5:15. Elles ne seront pas copiées.',
+			'Coordonnées incomplètes : remplis les trois cases, par exemple 2:5:15. Elles ne seront pas copiées.',
 		'destination.open': 'Ouvrir {coords} dans la vue galaxie',
 		'destination.notCopied': 'Elles ne seront pas copiées.',
-		'coords.problem.format': 'Format galaxie:système:position, par exemple 2:106:15.',
+		'coords.galaxy': 'Galaxie',
+		'coords.system': 'Système',
+		'coords.position': 'Position',
+		'coords.problem.format': 'Remplis les trois cases, par exemple 2:106:15.',
 		'coords.problem.galaxy': 'Galaxie hors de l’univers : il n’y en a que {max}.',
 		'coords.problem.system': 'Système hors de l’univers : il n’y en a que {max} par galaxie.',
 		'coords.problem.position': 'Position hors limites : {max} au plus.',
@@ -386,11 +389,11 @@ export const translations = {
 
 		'ml.step.coords': 'Coordonnées',
 		'ml.coords.label': 'Position',
-		'ml.coords.help': 'Format galaxie:système:position, par exemple 4:212:8.',
+		'ml.coords.help': 'Galaxie, système et position, par exemple 4:212:8.',
 		'ml.step.coords.help':
 			'La position visée, pour générer le lien vers la vue galaxie de ton univers.',
 		'ml.coords.range':
-			'Format galaxie:système:position — de 1:1:1 à {galaxies}:{systems}:{positions}.',
+			'Galaxie, système et position, de 1:1:1 à {galaxies}:{systems}:{positions}.',
 
 		'ml.result.title': 'Lunage',
 		'ml.result.debris': 'Débris des vaisseaux : {percent} %',
@@ -406,10 +409,10 @@ export const translations = {
 
 		'fl.step.route': 'Trajet',
 		'fl.step.route.help':
-			'Les coordonnées de départ et d’arrivée. Colle-les depuis le jeu : les crochets disparaissent. La position 16 est celle des expéditions.',
+			'Les coordonnées de départ et d’arrivée. Un collage depuis le jeu remplit les trois cases. La position 16 est celle des expéditions.',
 		'fl.origin': 'Départ',
 		'fl.target': 'Arrivée',
-		'fl.route.help': 'Format galaxie:système:position, par exemple 2:106:15.',
+		'fl.route.help': 'Galaxie, système et position, par exemple 2:106:15.',
 		'fl.route.range': 'De 1:1:1 à {galaxies}:{systems}:{positions}.',
 
 		'fl.step.fleet': 'Flotte',
@@ -677,12 +680,15 @@ export const translations = {
 		'destination.type': 'Destination type',
 		'destination.planet': 'Planet',
 		'destination.moon': 'Moon',
-		'destination.hint': 'Format galaxy:system:position, for example 2:5:15.',
+		'destination.hint': 'Galaxy, system and position, for example 2:5:15.',
 		'destination.invalid':
-			'Invalid coordinates: use galaxy:system:position, for example 2:5:15. They will not be copied.',
+			'Incomplete coordinates: fill in the three boxes, for example 2:5:15. They will not be copied.',
 		'destination.open': 'Open {coords} in the galaxy view',
 		'destination.notCopied': 'They will not be copied.',
-		'coords.problem.format': 'Format galaxy:system:position, for example 2:106:15.',
+		'coords.galaxy': 'Galaxy',
+		'coords.system': 'System',
+		'coords.position': 'Position',
+		'coords.problem.format': 'Fill in the three boxes, for example 2:106:15.',
 		'coords.problem.galaxy': 'Galaxy out of the universe: it only has {max}.',
 		'coords.problem.system': 'System out of the universe: there are only {max} per galaxy.',
 		'coords.problem.position': 'Position out of range: {max} at most.',
@@ -975,11 +981,11 @@ export const translations = {
 
 		'ml.step.coords': 'Coordinates',
 		'ml.coords.label': 'Position',
-		'ml.coords.help': 'Format galaxy:system:position, for example 4:212:8.',
+		'ml.coords.help': 'Galaxy, system and position, for example 4:212:8.',
 		'ml.step.coords.help':
 			'The position you are aiming at, used to build the link into your universe’s galaxy view.',
 		'ml.coords.range':
-			'Format galaxy:system:position — from 1:1:1 to {galaxies}:{systems}:{positions}.',
+			'Galaxy, system and position, from 1:1:1 to {galaxies}:{systems}:{positions}.',
 
 		'ml.result.title': 'Moon shot',
 		'ml.result.debris': 'Ship debris: {percent}%',
@@ -995,10 +1001,10 @@ export const translations = {
 
 		'fl.step.route': 'Route',
 		'fl.step.route.help':
-			'The departure and arrival coordinates. Paste them from the game: the brackets go away. Position 16 is the expedition slot.',
+			'The departure and arrival coordinates. Pasting from the game fills the three boxes. Position 16 is the expedition slot.',
 		'fl.origin': 'From',
 		'fl.target': 'To',
-		'fl.route.help': 'Format galaxy:system:position, for example 2:106:15.',
+		'fl.route.help': 'Galaxy, system and position, for example 2:106:15.',
 		'fl.route.range': 'From 1:1:1 to {galaxies}:{systems}:{positions}.',
 
 		'fl.step.fleet': 'Fleet',

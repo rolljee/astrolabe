@@ -410,6 +410,7 @@ Segmented choices for rates, sorts, metrics and status filters.
 ### Inputs / Fields
 - **Field (one line):** label on the left in ink-2, value right-aligned at 22px bold tabular, 52px tall, sheet-2 fill, strong-rule border. Search fields align left at 16px. The field's icon takes ink-3, or its fixed calculator ink.
 - **Resource field:** the trade amount field takes a 35% resource-ink border over a 6% resource tint, and its focus border is the resource ink instead of brass.
+- **Coordinates field:** three 56 by 36px boxes (narrower beside a long label on a phone) (galaxy, system, position) at the right of a one-line field, as in the game: ink-2 fill, ground-colour figures at 18px bold, centred. The focused box brightens to bright paper with a brass edge; a wrong box takes a loss edge.
 - **Mini field:** a 13px ink-3 label above a 40px mono input or select on sheet-2.
 - **Focus:** the border turns brass; no glow.
 - **Slider:** a 4px track filled up to the value in the resource's ink (or ink-2), the rest in strong rule; an ink thumb with a ground-colour ring.
